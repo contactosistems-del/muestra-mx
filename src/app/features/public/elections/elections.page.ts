@@ -83,20 +83,35 @@ const ENTITIES: Entity[] = [
         </div>
       </div>
       <div class="el-hero-art" aria-hidden="true">
-        <div class="ballot"><i class="fa-solid fa-check-to-slot"></i></div>
-        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <div class="floor"></div>
+        <div class="scene">
+          <div class="box">
+            <span class="f front"><b>INE</b><i class="fa-solid fa-check-to-slot"></i></span>
+            <span class="f back"></span>
+            <span class="f right"></span>
+            <span class="f left"></span>
+            <span class="f top"><span class="slot"></span></span>
+          </div>
+          <span class="vote"><i class="fa-solid fa-check"></i></span>
+        </div>
         @for (p of pins; track $index) {
           <span class="pin" [style.left.%]="p[0]" [style.top.%]="p[1]" [style.animation-delay.ms]="$index * 180"></span>
         }
+        <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none">
+          @for (p of pins; track $index) {
+            <line x1="50" y1="50" [attr.x2]="p[0] + 1" [attr.y2]="p[1] + 1" />
+          }
+        </svg>
       </div>
     </section>
 
     <section class="el-block">
       <h2><i class="fa-solid fa-route"></i> {{ t('El camino a las urnas', 'The road to the polls') }}</h2>
-      <ol class="timeline">
+      <ol class="timeline" [style.--prog]="progress()">
+        <span class="track" aria-hidden="true"><span class="fill"></span><span class="flow"></span></span>
         @for (s of steps; track s.es; let i = $index) {
           <li [class.done]="now >= s.at" [class.main]="s.main" [style.animation-delay.ms]="i * 120">
-            <span class="dot"><i class="fa-solid {{ s.icon }}"></i></span>
+            <span class="dot"><span class="coin"><i class="fa-solid {{ s.icon }}"></i></span></span>
             <strong>{{ lang() === 'en' ? s.en : s.es }}</strong>
             <span class="when">{{ lang() === 'en' ? s.dateEn : s.date }}</span>
             @if (now >= s.at && !s.main) { <small class="ok"><i class="fa-solid fa-circle-check"></i> {{ t('ya pasó', 'done') }}</small> }
@@ -112,14 +127,15 @@ const ENTITIES: Entity[] = [
       </div>
       <div class="states">
         @for (e of filtered(); track e.name; let i = $index) {
-          <article class="state" [style.animation-delay.ms]="i * 60">
+          <article class="state" [style.animation-delay.ms]="i * 60" (pointermove)="tilt($event)" (pointerleave)="untilt($event)">
+            <span class="shine" aria-hidden="true"></span>
             <header>
-              <h3>{{ e.name }}</h3>
+              <h3><span class="idx">{{ (i + 1).toString().padStart(2, '0') }}</span>{{ e.name }}</h3>
               @if (has(e, 'gub')) { <span class="tag"><i class="fa-solid fa-landmark"></i> {{ t('Cambia gobernador(a)', 'Governor race') }}</span> }
             </header>
             <ul>
               @for (o of e.offices; track o.key) {
-                <li>
+                <li [class.hl]="o.key === 'gub'">
                   <i class="fa-solid {{ office(o.key).icon }}"></i>
                   <b>{{ o.n.toLocaleString('es-MX') }}</b>
                   <span>{{ lang() === 'en' ? office(o.key).en : (o.n === 1 ? office(o.key).es : office(o.key).esPl) }}</span>
@@ -168,36 +184,65 @@ const ENTITIES: Entity[] = [
     .big-date { display: inline-flex; align-items: baseline; gap: .6rem; margin-top: 1rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); padding: .6rem 1.1rem; border-radius: 16px; }
     .big-date b { font-family: var(--font-mono); font-size: 2.4rem; color: #fff; }
     .big-date span { color: #cbd5e1; font-weight: 700; }
-    .el-hero-art { position: relative; aspect-ratio: 1; max-width: 340px; justify-self: center; width: 100%; }
-    .ballot { position: absolute; inset: 34%; background: var(--brand-red); border-radius: 22px; display: grid; place-items: center; font-size: 3rem; box-shadow: 0 0 60px rgba(255,79,123,.6); z-index: 2; }
-    .ring { position: absolute; border: 1px dashed rgba(255,120,150,.45); border-radius: 50%; animation: spin 40s linear infinite; }
-    .r1 { inset: 22%; } .r2 { inset: 10%; animation-duration: 60s; animation-direction: reverse; } .r3 { inset: 0; animation-duration: 90s; }
-    .pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ff4f7b; box-shadow: 0 0 12px #ff4f7b; }
+    .el-hero-art { position: relative; aspect-ratio: 1; max-width: 360px; justify-self: center; width: 100%; perspective: 900px; }
+    .floor { position: absolute; left: -10%; right: -10%; bottom: 2%; height: 60%; background-image: linear-gradient(rgba(255,120,150,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,120,150,.35) 1px, transparent 1px); background-size: 28px 28px; transform: rotateX(72deg); transform-origin: bottom; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%); }
+    .scene { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; }
+    .box { --s: 120px; width: var(--s); height: var(--s); position: relative; transform-style: preserve-3d; animation: turn 14s ease-in-out infinite; }
+    @keyframes turn { 0%,100% { transform: rotateX(-18deg) rotateY(-32deg); } 50% { transform: rotateX(-12deg) rotateY(32deg); } }
+    .f { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.35); background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.05)); backdrop-filter: blur(2px); border-radius: 8px; }
+    .front { transform: translateZ(calc(var(--s) / 2)); display: grid; place-items: center; align-content: center; gap: .3rem; color: #fff; background: linear-gradient(160deg, #e0577a, #9b2443); box-shadow: 0 0 40px rgba(255,79,123,.55); }
+    .front b { font-family: var(--font-display); letter-spacing: .1em; font-size: .85rem; opacity: .9; }
+    .front i { font-size: 2.3rem; }
+    .back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+    .right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(160deg, #9b2443, #5c1428); }
+    .left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(160deg, #9b2443, #5c1428); }
+    .top { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); background: linear-gradient(160deg, #f07a98, #be3455); display: grid; place-items: center; }
+    .slot { width: 60%; height: 10px; background: #2a0f1b; border-radius: 6px; box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
+    .vote { position: absolute; top: 14%; width: 46px; height: 58px; background: #fff; color: var(--brand-red); border-radius: 6px; display: grid; place-items: center; font-size: 1.4rem; box-shadow: 0 10px 20px rgba(0,0,0,.35); animation: drop 3.2s cubic-bezier(.5,0,.5,1) infinite; }
+    @keyframes drop { 0% { transform: translateY(-30px) rotate(-8deg); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(70px) rotate(0); opacity: 1; } 85%,100% { transform: translateY(95px) scaleY(.2); opacity: 0; } }
+    .pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ff4f7b; box-shadow: 0 0 12px #ff4f7b; z-index: 2; }
     .pin::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #ff4f7b; animation: ping 2.2s ease-out infinite; animation-delay: inherit; }
+    .links { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .links line { stroke: rgba(255,120,150,.55); stroke-width: .35; stroke-dasharray: 1.2 1.2; animation: dash 3s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -12; } }
     .el-block { margin-top: 2.4rem; }
     .el-block h2 { font-family: var(--font-display); display: flex; gap: .6rem; align-items: center; font-size: 1.5rem; margin-bottom: 1.1rem; }
     .el-block h2 i { color: var(--brand-red); }
-    .timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; position: relative; }
-    .timeline::before { content: ''; position: absolute; top: 34px; left: 8%; right: 8%; height: 4px; background: linear-gradient(90deg, var(--brand-red), #f5c26b); border-radius: 4px; }
-    .timeline li { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .35rem; animation: rise .5s ease both; }
-    .dot { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--card-bg); border: 4px solid #f5c26b; color: var(--brand-red); font-size: 1.5rem; position: relative; z-index: 1; transition: transform .25s; }
-    .timeline li:hover .dot { transform: scale(1.08) rotate(-4deg); }
-    .timeline li.main .dot { width: 84px; height: 84px; margin-top: -8px; background: var(--brand-red); color: #fff; border-color: #fff; box-shadow: 0 0 0 6px rgba(190,52,85,.25), var(--shadow-red); }
-    .timeline li.done:not(.main) .dot { opacity: .65; }
-    .timeline strong { font-size: .95rem; }
-    .when { background: var(--brand-red); color: #fff; font-weight: 800; font-size: .78rem; padding: .3rem .7rem; border-radius: 999px; }
+    .timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; position: relative; perspective: 800px; }
+    .track { position: absolute; top: 32px; left: 8%; right: 8%; height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--border-color) 45%, transparent); box-shadow: inset 0 2px 4px rgba(0,0,0,.25); overflow: hidden; }
+    .fill { position: absolute; inset: 0 auto 0 0; width: var(--prog); background: linear-gradient(90deg, #9b2443, var(--brand-red), #f5c26b); border-radius: 8px; box-shadow: 0 0 14px rgba(190,52,85,.7); }
+    .flow { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,255,255,.55) 18px 24px); animation: flow 1.6s linear infinite; mix-blend-mode: overlay; }
+    @keyframes flow { to { background-position: 42px 0; } }
+    .timeline li { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .4rem; animation: rise .5s ease both; }
+    .dot { width: 72px; height: 72px; border-radius: 50%; transform-style: preserve-3d; position: relative; z-index: 1; }
+    .coin { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font-size: 1.45rem; color: var(--brand-red); background: radial-gradient(circle at 30% 25%, #fff, #f3f4f6 55%, #d6d9de); border: 3px solid #f5c26b; box-shadow: 0 6px 0 #c9973f, 0 14px 22px -6px rgba(0,0,0,.45); transition: transform .35s var(--ease-out, ease); }
+    .timeline li:hover .coin { transform: rotateY(180deg) translateY(-6px); }
+    .timeline li:hover .coin i { transform: rotateY(180deg); }
+    .timeline li.done:not(.main) .coin { background: radial-gradient(circle at 30% 25%, #ffe1e8, #f0b3c2); }
+    .timeline li.main .dot { width: 88px; height: 88px; margin-top: -8px; }
+    .timeline li.main .coin { color: #fff; background: radial-gradient(circle at 30% 25%, #f07a98, #be3455 60%, #7d1a35); border-color: #fff; box-shadow: 0 7px 0 #6b142c, 0 0 0 8px rgba(190,52,85,.2), 0 18px 30px -8px rgba(190,52,85,.8); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 7px 0 #6b142c, 0 0 0 16px rgba(190,52,85,0), 0 18px 30px -8px rgba(190,52,85,.8); } }
+    .timeline strong { font-size: .95rem; margin-top: .3rem; }
+    .when { background: var(--brand-red); color: #fff; font-weight: 800; font-size: .76rem; padding: .3rem .7rem; border-radius: 999px; box-shadow: 0 3px 0 #7d1a35; }
     .ok { color: #16a34a; font-weight: 700; }
     .filters input { width: 100%; max-width: 360px; padding: .75rem 1rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font: inherit; margin-bottom: 1rem; }
-    .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-    .state { background: var(--card-bg); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid color-mix(in srgb, var(--border-color) 40%, transparent); animation: rise .5s ease both; transition: transform .2s, box-shadow .2s; }
-    .state:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .state header { background: linear-gradient(135deg, var(--brand-red), var(--brand-red-dark, #9B2443)); color: #fff; padding: .9rem 1.1rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
-    .state h3 { margin: 0; font-size: 1.12rem; font-family: var(--font-display); }
-    .tag { background: rgba(255,255,255,.18); border-radius: 999px; padding: .2rem .6rem; font-size: .7rem; font-weight: 800; }
-    .state ul { list-style: none; margin: 0; padding: .8rem 1.1rem 1rem; display: grid; gap: .45rem; }
-    .state li { display: grid; grid-template-columns: 22px 54px 1fr; align-items: center; gap: .4rem; font-size: .92rem; color: var(--text-muted); }
-    .state li i { color: var(--brand-red); }
-    .state li b { font-family: var(--font-mono); color: var(--text-color); font-size: 1.05rem; text-align: right; }
+    .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; perspective: 1200px; }
+    .state { --rx: 0deg; --ry: 0deg; position: relative; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--border-color) 35%, transparent); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 34px -20px rgba(15,23,42,.55); transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .18s ease-out, box-shadow .25s; animation: rise .5s ease both; }
+    .state:hover { box-shadow: 0 30px 50px -24px rgba(190,52,85,.55); }
+    .shine { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.35), transparent 45%); opacity: 0; transition: opacity .25s; z-index: 2; }
+    .state:hover .shine { opacity: 1; }
+    .state header { position: relative; background: linear-gradient(135deg, #e0577a, var(--brand-red) 45%, #7d1a35); color: #fff; padding: 1rem 1.1rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; transform: translateZ(30px); }
+    .state header::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 16px 16px; pointer-events: none; }
+    .state h3 { margin: 0; font-size: 1.12rem; font-family: var(--font-display); display: flex; align-items: center; gap: .55rem; }
+    .idx { font-family: var(--font-mono); font-size: .72rem; background: rgba(0,0,0,.25); padding: .15rem .4rem; border-radius: 6px; }
+    .tag { position: relative; z-index: 1; background: #fff; color: var(--brand-red); border-radius: 999px; padding: .22rem .65rem; font-size: .68rem; font-weight: 800; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+    .state ul { list-style: none; margin: 0; padding: .9rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; transform: translateZ(18px); }
+    .state li { position: relative; display: flex; flex-direction: column; gap: .2rem; padding: .6rem .7rem; border-radius: 12px; min-width: 0; background: color-mix(in srgb, var(--brand-red) 6%, var(--card-bg)); border: 1px solid color-mix(in srgb, var(--brand-red) 14%, transparent); box-shadow: 0 3px 0 color-mix(in srgb, var(--brand-red) 18%, transparent); transition: transform .2s; }
+    .state li:hover { transform: translateY(-2px); }
+    .state li.hl { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: .5rem; background: linear-gradient(135deg, color-mix(in srgb, #f5c26b 30%, var(--card-bg)), var(--card-bg)); border-color: #f5c26b; box-shadow: 0 3px 0 #e0b25a; }
+    .state li i { position: absolute; top: .55rem; right: .6rem; color: var(--brand-red); font-size: .9rem; opacity: .55; }
+    .state li b { font-family: var(--font-mono); color: var(--text-color); font-size: 1.3rem; line-height: 1; }
+    .state li span { font-size: .74rem; color: var(--text-muted); line-height: 1.2; overflow-wrap: normal; word-break: normal; }
     .note, .empty { color: var(--text-muted); margin-top: 1rem; }
     .gl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
     .gl-grid div { background: var(--card-bg); border-left: 4px solid var(--brand-red); border-radius: 12px; padding: 1rem; box-shadow: var(--shadow-sm); }
@@ -211,7 +256,7 @@ const ENTITIES: Entity[] = [
       .el-hero { grid-template-columns: 1fr; padding: 1.6rem; }
       .el-hero-art { max-width: 220px; }
       .timeline { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; }
-      .timeline::before { display: none; }
+      .track { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   `,
@@ -231,6 +276,34 @@ export class ElectionsPage {
     const q = norm(this.q().trim());
     return q ? ENTITIES.filter((e) => norm(e.name).includes(q)) : ENTITIES;
   });
+
+  /** Avance del proceso (0–100 %) para pintar el conector de la línea de tiempo. */
+  readonly progress = computed(() => {
+    const i = STEPS.filter((s) => this.now >= s.at).length - 1;
+    if (i < 0) return '0%';
+    if (i >= STEPS.length - 1) return '100%';
+    const a = STEPS[i].at;
+    const b = STEPS[i + 1].at;
+    return `${((i + Math.min(1, (this.now - a) / (b - a))) / (STEPS.length - 1)) * 100}%`;
+  });
+
+  tilt(ev: PointerEvent): void {
+    if (ev.pointerType !== 'mouse') return;
+    const el = ev.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width - 0.5;
+    const y = (ev.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--ry', `${x * 14}deg`);
+    el.style.setProperty('--rx', `${-y * 14}deg`);
+    el.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+    el.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+  }
+
+  untilt(ev: PointerEvent): void {
+    const el = ev.currentTarget as HTMLElement;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  }
 
   t(es: string, en: string): string {
     return this.lang() === 'en' ? en : es;
