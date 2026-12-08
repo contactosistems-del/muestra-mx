@@ -16,6 +16,8 @@
       <span class="logo-sub-text">{{ i18n.t('brandSub') }}</span>
     </a>
 
+    <p class="masthead-date">{{ today() }}</p>
+
     <div class="header-tools">
       <p class="header-tagline">{{ i18n.t('tagline') }}</p>
       <select class="lang-select notranslate" translate="no" [value]="lang" (change)="onLangChange($event)">
@@ -63,8 +65,11 @@
             <span>{{ i18n.t('publishNews') }}</span>
           </button>
         }
+        @if (surveys.navSurveys().length) {
+          <span class="nav-live-label"><span class="live-dot" aria-hidden="true"></span>{{ lang === 'en' ? 'Live polls' : 'Encuestas en vivo' }}</span>
+        }
         @for (survey of surveys.navSurveys(); track survey.id) {
-          <a class="nav-chip" [routerLink]="['/encuesta', survey.id]" [title]="i18n.tx(survey.shortLabel)">
+          <a class="nav-chip nav-chip-poll" [routerLink]="['/encuesta', survey.id]" [title]="i18n.tx(survey.shortLabel)">
             <i class="fa-solid fa-square-poll-vertical"></i>
             <span>{{ i18n.tx(survey.shortLabel) }}</span>
           </a>

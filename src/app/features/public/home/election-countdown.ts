@@ -30,25 +30,27 @@ const ELECTION_AT = Date.UTC(2027, 5, 6, 14);
     </section>
   `,
   styles: `
-    .cd-more { display: inline-flex; gap: .4rem; align-items: center; margin-top: .6rem; background: var(--brand-red); color: #fff; font-weight: 800; padding: .5rem 1rem; border-radius: 999px; text-decoration: none; font-size: .85rem; }
+    :host { display: block; height: 100%; }
     .countdown {
-      margin: 2.2rem 0 0; padding: 1.4rem 1.5rem; border-radius: 12px; background: var(--brand-dark); color: #F8FAFC;
-      display: flex; align-items: center; justify-content: space-between; gap: 1.4rem 2rem; flex-wrap: wrap;
-      border-left: 6px solid var(--brand-red); position: relative; overflow: hidden;
+      height: 100%; padding: 1.8rem 2rem; background: var(--petrol); color: #fff; display: grid; gap: 1.4rem; align-content: space-between;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
-    .cd-text { flex: 1 1 300px; min-width: 0; }
-    .cd-eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #F9A8C1; }
-    .cd-text h3 { font-family: var(--font-logo); font-size: clamp(1.25rem, 2.8vw, 1.7rem); font-weight: 900; margin: .3rem 0 .35rem; }
-    .cd-text p { color: #CBD5E1; font-size: .9rem; }
-    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; flex: 1 1 320px; max-width: 460px; }
-    .cd-cell {
-      display: flex; flex-direction: column; align-items: center; padding: .7rem .3rem; border-radius: 10px;
-      background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12);
-    }
-    .cd-days { background: var(--brand-red); border-color: var(--brand-red); }
-    .cd-cell b { font-family: var(--font-logo); font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
-    .cd-cell span { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E2E8F0; }
-    .cd-done { font-family: var(--font-logo); font-size: 1.4rem; font-weight: 900; color: #F9A8C1; }
+    .cd-eyebrow { font-size: .85rem; font-weight: 600; color: #9fc3d2; display: inline-flex; gap: .45rem; align-items: center; }
+    .cd-text h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 850; font-stretch: 78%; line-height: 1; margin: .45rem 0 .55rem; }
+    .cd-text p { color: #c7dbe3; font-size: .95rem; max-width: 34rem; }
+    .cd-more { display: inline-block; margin-top: .9rem; color: #fff; font-weight: 700; font-size: .9rem; border-bottom: 2px solid var(--brand-red-light); padding-bottom: .1rem; }
+    .cd-more i { display: none; }
+    .cd-more:hover { border-bottom-color: #fff; }
+    .cd-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.2); }
+    .cd-cell { display: flex; flex-direction: column; padding: .9rem 0 0; border-right: 1px solid rgba(255,255,255,.14); padding-left: 1rem; }
+    .cd-cell:first-child { padding-left: 0; }
+    .cd-cell:last-child { border-right: 0; }
+    .cd-cell b { font-family: var(--font-display); font-stretch: 75%; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: .95; font-variant-numeric: tabular-nums; }
+    .cd-days b { color: #F28AA5; }
+    .cd-cell span { font-size: .8rem; color: #9fc3d2; margin-top: .3rem; }
+    .cd-done { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; }
+    @media (max-width: 560px) { .countdown { padding: 1.4rem 1.2rem; } }
   `,
 })
 export class ElectionCountdown {

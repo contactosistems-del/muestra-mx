@@ -589,6 +589,28 @@ const CONFETTI_COLORS = ['#BE3455', '#FFD166', '#06D6A0', '#118AB2', '#FFFFFF', 
       .trivia, .tv-glow, .tv-float, .tv-waves path, .tv-confetti span { animation: none !important; }
       .tv-topic, .tv-opt, .tv-card, .tv-feedback, .tv-next, .tv-verdict, .tv-actions, .tv-ring { animation: none !important; opacity: 1; }
     }
+
+    /* ---------- Ajuste editorial: plano y sobrio ---------- */
+    .trivia { background: var(--c1); animation: none; border-radius: 2px; box-shadow: none; min-height: 0; }
+    .trivia:not([class*='theme-']) { background: var(--ink); }
+    [data-theme='dark'] .trivia:not([class*='theme-']) { background: #1B2027; }
+    .tv-glow, .tv-float, .tv-waves { display: none; }
+    .tv-eyebrow { background: none; backdrop-filter: none; padding: 0; letter-spacing: 0; text-transform: none; font-size: .85rem; font-weight: 600; color: #F28AA5; }
+    .tv-head h3 { font-family: var(--font-display); font-stretch: 80%; font-weight: 850; font-size: clamp(1.8rem, 3.6vw, 2.6rem); text-shadow: none; }
+    .tv-topics { gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); }
+    .tv-topic { border-radius: 0; border: 0; box-shadow: none; background: var(--c-topic, #1E232B) !important; min-height: 150px; transition: background .2s; }
+    .tv-topic::after { display: none; }
+    .tv-topic:hover { transform: none; box-shadow: none; }
+    .tp-mx { --c-topic: #0B5A43; } .tp-cb { --c-topic: #0A5C8A; } .tp-fd { --c-topic: #A83A12; } .tp-fb { --c-topic: #1F6B37; }
+    .tv-topic:hover { filter: brightness(1.12); }
+    .tp-icon { background: none; width: auto; height: auto; font-size: 1.6rem; border-radius: 0; }
+    .tv-topic:hover .tp-icon { transform: none; }
+    .tp-name { font-family: var(--font-display); font-stretch: 88%; font-size: 1.3rem; font-weight: 800; }
+    .tp-go { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+    .tv-card { backdrop-filter: none; border-radius: 4px; background: rgba(255,255,255,.07); }
+    .tv-opt { border-radius: 4px; }
+    .tv-btn { border-radius: 4px; text-transform: none; letter-spacing: 0; box-shadow: none; }
+    .tv-feedback { border-radius: 4px; }
   `,
 })
 export class ElectionTrivia {

@@ -140,6 +140,27 @@ interface BirthEvent {
     @keyframes pop-in { from { transform: scale(.6); opacity: 0; } }
     .source { margin-top: .8rem; font-size: .75rem; color: var(--text-muted); max-width: 80ch; }
     @media (prefers-reduced-motion: reduce) { .live-dot, .feed-item { animation: none; } }
+
+    /* ---------- Ajuste editorial ---------- */
+    .pop { margin-top: 3.5rem; }
+    .results-head { border-bottom: 0; border-top: 3px solid var(--rule-strong); padding: .7rem 0 0; margin-bottom: 1.4rem; }
+    .results-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; font-stretch: 80%; text-transform: none; }
+    .live-dot { width: 9px; height: 9px; }
+    .pop-grid { gap: 2.5rem; }
+    .pop-stats { gap: 0; }
+    .stat { background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 1.1rem 0; }
+    .stat:first-child { padding-top: 0; }
+    .label { text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 600; }
+    .big, .mid, .sm { font-family: var(--font-display); font-stretch: 78%; font-weight: 800; }
+    .big { font-size: clamp(2.4rem, 5vw, 3.4rem); }
+    .mid { font-size: clamp(2rem, 4vw, 2.6rem); }
+    .split { height: 6px; border-radius: 0; }
+    .baby { border-radius: 2px; }
+    .baby span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+    .mini-row { gap: 0; }
+    .mini-row > .stat + .stat { border-left: 1px solid var(--rule); padding-left: 1rem; }
+    .map-card { border-radius: 2px; }
+    .feed-item { border-radius: 2px; }
   `,
 })
 export class PopulationClock {

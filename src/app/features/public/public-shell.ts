@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { computed, afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { I18nService } from '../../core/services/i18n.service';
@@ -46,7 +46,7 @@ export class PublicShell {
     this.i18n.setLang(this.i18n.lang());
     afterNextRender(() => {
       setTimeout(() => this.splash.set(false), 1500);
-      this.setupReveal();
+      
       const onScroll = () => {
         const next = window.scrollY > 120;
         if (next !== this.scrolled()) this.scrolled.set(next);
@@ -57,42 +57,14 @@ export class PublicShell {
     });
   }
 
-  /** Hace que tarjetas y secciones aparezcan suavemente al entrar en pantalla. */
-  private setupReveal(): void {
-    if (typeof IntersectionObserver === 'undefined' || typeof MutationObserver === 'undefined') return;
-    const selector = [
-      '.sidebar-widget', '.news-card', '.result-card', 'app-result-card', '.nosotros-card', '.dir-box',
-      '.live', '.countdown', '.pop', '.home-news .results-head', '.charts-head',
-    ].join(',');
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const el = entry.target as HTMLElement;
-          el.classList.add('rv-in');
-          io.unobserve(el);
-          // Quita el retraso para que los efectos al pasar el mouse respondan al instante.
-          setTimeout(() => (el.style.transitionDelay = ''), 1000);
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-    );
-    const scan = () => {
-      document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
-        if (el.classList.contains('rv')) return;
-        el.classList.add('rv');
-        el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`;
-        io.observe(el);
-      });
-    };
-    scan();
-    const mo = new MutationObserver(() => scan());
-    mo.observe(document.body, { childList: true, subtree: true });
-    this.destroyRef.onDestroy(() => {
-      io.disconnect();
-      mo.disconnect();
-    });
-  }
+  /** Fecha del día para la cabecera, como en un periódico. */
+  readonly today = computed(() => {
+    const lang = this.i18n.lang();
+    const text = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-MX', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Mexico_City',
+    }).format(new Date());
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  });
 
   onLangChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
