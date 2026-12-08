@@ -10,6 +10,7 @@ export const routes: Routes = [
       { path: 'graficas', loadComponent: () => import('./features/public/charts/charts.page').then((m) => m.ChartsPage) },
       { path: 'mananera', loadComponent: () => import('./features/public/briefing/briefing.page').then((m) => m.BriefingPage) },
       { path: 'nosotros', loadComponent: () => import('./features/public/about/about.page').then((m) => m.AboutPage) },
+      { path: 'elecciones-2027', loadComponent: () => import('./features/public/elections/elections.page').then((m) => m.ElectionsPage) },
       { path: 'noticias', loadComponent: () => import('./features/public/news/news.page').then((m) => m.NewsPage) },
       { path: 'noticias/:id', loadComponent: () => import('./features/public/news/news-detail.page').then((m) => m.NewsDetailPage) },
       { path: 'contacto', loadComponent: () => import('./features/public/contact/contact.page').then((m) => m.ContactPage) },

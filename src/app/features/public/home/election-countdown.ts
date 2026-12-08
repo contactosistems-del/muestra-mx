@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { I18nService } from '../../../core/services/i18n.service';
 
 /** Jornada electoral federal: domingo 6 de junio de 2027, apertura de casillas 8:00 hora del centro (UTC-6). */
@@ -7,12 +8,14 @@ const ELECTION_AT = Date.UTC(2027, 5, 6, 14);
 @Component({
   selector: 'app-election-countdown',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink],
   template: `
     <section class="countdown" [attr.lang]="i18n.lang()" aria-labelledby="cd-title">
       <div class="cd-text">
         <span class="cd-eyebrow"><i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> {{ i18n.t('electionEyebrow') }}</span>
         <h3 id="cd-title">{{ i18n.t('electionDate') }}</h3>
         <p>{{ i18n.t('electionOffices') }}</p>
+        <a class="cd-more" routerLink="/elecciones-2027">{{ i18n.lang() === 'en' ? 'Key dates and offices by state' : 'Fechas clave y cargos por estado' }} <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       @if (left().done) {
         <p class="cd-done">{{ i18n.t('electionDone') }}</p>
@@ -27,6 +30,7 @@ const ELECTION_AT = Date.UTC(2027, 5, 6, 14);
     </section>
   `,
   styles: `
+    .cd-more { display: inline-flex; gap: .4rem; align-items: center; margin-top: .6rem; background: var(--brand-red); color: #fff; font-weight: 800; padding: .5rem 1rem; border-radius: 999px; text-decoration: none; font-size: .85rem; }
     .countdown {
       margin: 2.2rem 0 0; padding: 1.4rem 1.5rem; border-radius: 12px; background: var(--brand-dark); color: #F8FAFC;
       display: flex; align-items: center; justify-content: space-between; gap: 1.4rem 2rem; flex-wrap: wrap;
