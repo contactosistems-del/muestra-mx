@@ -215,6 +215,36 @@ import { SurveyService } from '../../core/services/survey.service';
       .sp-hero, .civica-choice, .sp-row, .sp-fill, .btn-votar-activo.ready, .sp-confetti span { animation: none !important; opacity: 1; }
       .sp-fill { width: var(--w); }
     }
+
+    /* ---------- Ajuste editorial ---------- */
+    .survey-page { border: 0 !important; border-top: 3px solid var(--rule-strong) !important; border-radius: 0 !important; margin-top: 1.5rem; max-width: 860px; }
+    .sp-hero { background: var(--petrol); animation: none; padding: clamp(1.4rem, 3vw, 2.4rem); }
+    .sp-hero::after { display: none; }
+    .sp-badge { background: none; padding: 0; letter-spacing: 0; text-transform: none; font-size: .85rem; font-weight: 600; color: #cfe0e7; }
+    .share-btn { background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; box-shadow: none; font-weight: 700; }
+    .share-btn:hover { transform: none; border-color: #fff; }
+    .city { color: #F28AA5; font-weight: 700; }
+    .city i { display: none; }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 850; font-stretch: 76%; line-height: .98; }
+    .question { font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; color: #cfe0e7; }
+    .sp-hint { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 600; }
+    .civica-choice { border-radius: 4px; border: 1px solid var(--rule); box-shadow: none; }
+    .civica-choice:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+    .civica-photo { border-radius: 2px; }
+    .civica-choice h4 { font-family: var(--font-display); font-stretch: 88%; font-weight: 750; font-size: 1.05rem; }
+    .civica-choice.selected { transform: none; box-shadow: inset 0 0 0 2px var(--brand-red); border-color: var(--brand-red); }
+    .sp-tick { box-shadow: none; }
+    .btn-votar-activo.ready { animation: none; }
+    .sp-thanks { border-radius: 4px; }
+    .sp-row { border-radius: 0; border: 0; border-bottom: 1px solid var(--rule); padding: .8rem 0; }
+    .sp-row.mine { box-shadow: inset 4px 0 0 var(--brand-red); padding-left: .8rem; border-color: var(--rule); }
+    .sp-avatar { border: 0; box-shadow: none; width: 46px; height: 46px; }
+    .sp-row-meta strong { font-family: var(--font-display); font-stretch: 80%; color: var(--ink); }
+    .sp-row.lead .sp-row-meta strong { color: var(--brand-red); }
+    .sp-track { border-radius: 0; height: 8px; background: var(--mist); }
+    .sp-fill { border-radius: 0; background: var(--brand-red) !important; }
+    .sp-row:not(.lead) .sp-fill { background: #9AA3AD !important; }
+    .sp-wa, .sp-more { border-radius: 4px; text-transform: none; letter-spacing: 0; font-weight: 700; box-shadow: none; }
   `,
 })
 export class SurveyPage {

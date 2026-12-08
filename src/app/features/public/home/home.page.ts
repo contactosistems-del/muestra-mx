@@ -173,7 +173,7 @@ import { PopulationClock } from './population-clock';
     .story-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out); }
     .story:hover .story-img img { transform: scale(1.03); }
     .story:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    .story-top .story-img { aspect-ratio: 3 / 2; margin-bottom: .4rem; }
+    .story-top .story-img { aspect-ratio: 16 / 9; margin-bottom: .4rem; }
     .story-top h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 800; font-stretch: 80%; line-height: 1.02; }
     .story-top p { font-family: var(--font-serif); font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; }
     .story time, .story-list time { font-size: .78rem; color: var(--text-muted); font-weight: 600; }
@@ -200,7 +200,7 @@ import { PopulationClock } from './population-clock';
     @media (max-width: 680px) {
       .front { margin-top: 1rem; }
       .lead { gap: 1rem; }
-      .lead-media { margin: 0 -0.9rem; aspect-ratio: 4 / 3; }
+      .lead-media { margin: 0 -0.9rem; }
       .lead h1 { font-size: 2.15rem; }
       .news { margin-top: 2.6rem; }
       .news-grid { grid-template-columns: 1fr; gap: 1.5rem; }

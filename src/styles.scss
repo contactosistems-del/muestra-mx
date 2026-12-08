@@ -851,7 +851,12 @@ main.container { padding-top: .5rem; }
 }
 .widget-header { background: var(--ink) !important; letter-spacing: 0; text-transform: none; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
 
-/* ---------- Botones flotantes: discretos ---------- */
+/* ---------- Botones flotantes: discretos y agrupados ---------- */
+.subscribe-float-btn, .facebook-float-btn, .twitter-float-btn { width: 38px !important; height: 38px !important; right: 18px !important; font-size: .95rem !important; border: 0 !important; }
+.subscribe-float-btn { bottom: 188px !important; background: #16181D !important; }
+.facebook-float-btn { bottom: 142px !important; }
+.twitter-float-btn { bottom: 96px !important; }
+.chatbot-float-trigger { right: 16px !important; bottom: 32px !important; width: 46px !important; height: 46px !important; animation: none !important; }
 .subscribe-float-btn, .facebook-float-btn, .twitter-float-btn, .chatbot-float-trigger { transition: transform .2s var(--ease-out); box-shadow: 0 6px 16px -8px rgba(0,0,0,.45) !important; }
 .subscribe-float-btn:hover, .facebook-float-btn:hover, .twitter-float-btn:hover, .chatbot-float-trigger:hover { transform: translateY(-2px); }
 .chatbot-window { border-radius: 8px !important; }
@@ -869,6 +874,25 @@ main.container { padding-top: .5rem; }
 .footer-nav { font-size: .9rem; gap: .6rem 1.4rem; color: #cfdde4; }
 .footer-nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .site-footer-bottom { border-top-color: rgba(255,255,255,.12); color: #87a1ad; font-size: .76rem; }
+
+
+/* ---------- Páginas institucionales (Nosotros, La Mañanera, Contacto) ---------- */
+main .nosotros-section, main .contacto-section { background: none; border: 0 !important; padding: 0; margin-top: 1.5rem; }
+main .nosotros-section .page-title, main .contacto-section .page-title {
+  font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 900; font-stretch: 70%; line-height: 1; margin-bottom: .8rem;
+  padding-bottom: 1.2rem; border-bottom: 3px solid var(--rule-strong);
+}
+main .nosotros-section .page-title i, main .contacto-section .page-title i { display: none; }
+main .nosotros-section .muted, main .contacto-section .muted { font-family: var(--font-serif); font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--text-muted); max-width: 44rem; margin-bottom: 2rem; }
+main .nosotros-grid, main .contacto-grid { gap: 3rem; }
+main .nosotros-card, main .dir-box { background: none; border: 0 !important; border-top: 1px solid var(--rule) !important; border-radius: 0 !important; padding: 1.2rem 0 0; }
+main .nosotros-card h4, main .dir-box h5 { color: var(--ink); font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: 1.35rem; margin-bottom: .5rem; }
+main .dir-box h5 i { color: var(--brand-red); margin-right: .3rem; }
+main .nosotros-card p, main .dir-box p { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.55; color: var(--text-muted); }
+main .live-box { background: var(--petrol) !important; border-radius: 0 !important; padding: 4rem 2rem !important; }
+main .live-box .live-btn { border-radius: 4px !important; text-transform: none !important; font-weight: 700 !important; background: #E0201B !important; }
+main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px solid var(--rule) !important; }
+.input-group input:not([type='file']), .input-group textarea, .input-group select { border-radius: 4px !important; }
 
 /* ---------- Transición entre páginas ---------- */
 ::view-transition-old(root) { animation: pageOut .15s ease both; }
