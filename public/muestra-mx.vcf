@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;MUESTRA.MX;;;
+FN:MUESTRA.MX
+ORG:MUESTRA.MX
+TITLE:Encuestas y opinión pública en tiempo real
+TEL;TYPE=CELL,VOICE:+52 998 214 2201
+URL:https://muestra.mx
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/muestra.mx/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/muestramx
+X-SOCIALPROFILE;TYPE=twitter:https://x.com/muestramx
+NOTE:Opiniones + Datos. Encuestas y opinión pública en tiempo real.
+END:VCARD

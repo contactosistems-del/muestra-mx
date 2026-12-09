@@ -11,12 +11,13 @@ import { HireUs } from '../../shared/hire-us/hire-us';
 import { LoginModal } from '../admin/login-modal';
 import { NewsEditor } from '../admin/news-editor';
 import { SocialShare } from '../admin/social-share';
+import { ContactChannels } from '../../shared/contact-channels/contact-channels';
 import { SurveyModal } from '../survey/survey-modal';
 
 @Component({
   selector: 'app-public-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Chatbot, HireUs, SurveyModal, LoginModal, NewsEditor, SocialShare],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Chatbot, HireUs, SurveyModal, LoginModal, NewsEditor, SocialShare, ContactChannels],
   templateUrl: './public-shell.html',
   host: { class: 'notranslate', translate: 'no' },
 })

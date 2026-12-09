@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ContactChannels } from '../../../shared/contact-channels/contact-channels';
 import { FormsModule, type NgForm } from '@angular/forms';
 import { OFFICES } from '../../../data/catalog';
 import { I18nService } from '../../../core/services/i18n.service';
@@ -10,11 +11,12 @@ const CONTACT_EMAIL = 'muestramx@gmail.com';
 @Component({
   selector: 'app-contact-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, LeafletMap],
+  imports: [FormsModule, LeafletMap, ContactChannels],
   template: `
     <section class="contacto-section">
       <h3 class="page-title"><i class="fa-solid fa-address-book"></i> {{ i18n.t('contactTitle') }}</h3>
       <p class="muted">{{ i18n.t('contactLead') }}</p>
+      <app-contact-channels variant="full" class="contact-full" />
       <div class="contacto-grid">
         <div>
           @for (office of offices; track office.address) {
@@ -78,6 +80,7 @@ const CONTACT_EMAIL = 'muestramx@gmail.com';
     </section>
   `,
   styles: `
+    .contact-full { margin-bottom: 3rem; }
     .page-title { font-size: clamp(1.25rem, 4vw, 1.8rem); font-weight: 800; margin-bottom: .5rem; }
     .page-title i { color: var(--brand-red); }
     .muted { color: var(--text-muted); margin-bottom: 1.5rem; font-size: .9rem; }

@@ -111,8 +111,8 @@
       @for (link of links; track link.path) {
         <a [routerLink]="link.path">{{ i18n.t(link.key) }}</a>
       }
-      <a href="https://x.com/muestramx" target="_blank" rel="noopener">𝕏 @muestramx</a>
     </nav>
+    <app-contact-channels class="footer-contact" />
   </div>
   <div class="site-footer-bottom">
     <span>{{ i18n.t('footerRights') }}</span>
