@@ -852,13 +852,15 @@ main.container { padding-top: .5rem; }
 .widget-header { background: var(--ink) !important; letter-spacing: 0; text-transform: none; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
 
 /* ---------- Botones flotantes: discretos y agrupados ---------- */
-.subscribe-float-btn, .facebook-float-btn, .twitter-float-btn { width: 38px !important; height: 38px !important; right: 18px !important; font-size: .95rem !important; border: 0 !important; }
-.subscribe-float-btn { bottom: 188px !important; background: #16181D !important; }
-.facebook-float-btn { bottom: 142px !important; }
+.subscribe-float-btn, .facebook-float-btn, .twitter-float-btn { width: 42px !important; height: 42px !important; right: 18px !important; font-size: 1rem !important; border: 0 !important; transition: transform .25s var(--ease-out), box-shadow .25s !important; }
+.subscribe-float-btn { bottom: 196px !important; background: #15803D !important; box-shadow: 0 8px 18px -6px rgba(21,128,61,.7) !important; }
+.facebook-float-btn { bottom: 146px !important; box-shadow: 0 8px 18px -6px rgba(24,119,242,.7) !important; }
 .twitter-float-btn { bottom: 96px !important; }
-.chatbot-float-trigger { right: 16px !important; bottom: 32px !important; width: 46px !important; height: 46px !important; animation: none !important; }
-.subscribe-float-btn, .facebook-float-btn, .twitter-float-btn, .chatbot-float-trigger { transition: transform .2s var(--ease-out); box-shadow: 0 6px 16px -8px rgba(0,0,0,.45) !important; }
-.subscribe-float-btn:hover, .facebook-float-btn:hover, .twitter-float-btn:hover, .chatbot-float-trigger:hover { transform: translateY(-2px); }
+.subscribe-float-btn:hover, .facebook-float-btn:hover, .twitter-float-btn:hover { transform: translateY(-3px) scale(1.06) !important; }
+.chatbot-float-trigger { right: 16px !important; bottom: 32px !important; width: 50px !important; height: 50px !important; box-shadow: 0 10px 24px -8px rgba(190,52,85,.85) !important; animation: chatPulse 2.6s ease-out infinite !important; }
+@keyframes chatPulse { 0% { box-shadow: 0 0 0 0 rgba(190,52,85,.55), 0 10px 24px -8px rgba(190,52,85,.85); } 70%, 100% { box-shadow: 0 0 0 14px rgba(190,52,85,0), 0 10px 24px -8px rgba(190,52,85,.85); } }
+
+.chatbot-float-trigger:hover { transform: translateY(-2px) scale(1.05); }
 .chatbot-window { border-radius: 8px !important; }
 
 /* ---------- Modales ---------- */
@@ -898,6 +900,19 @@ main .live-box { background: var(--petrol) !important; border-radius: 0 !importa
 main .live-box .live-btn { border-radius: 4px !important; text-transform: none !important; font-weight: 700 !important; background: #E0201B !important; }
 main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px solid var(--rule) !important; }
 .input-group input:not([type='file']), .input-group textarea, .input-group select { border-radius: 4px !important; }
+
+/* ---------- Aparición al hacer scroll ---------- */
+.rv { opacity: 0; translate: 0 24px; transition: opacity .7s var(--ease-out), translate .7s var(--ease-out); }
+.rv.rv-in { opacity: 1; translate: 0 0; }
+
+/* ---------- Vida y color ---------- */
+.section-head { position: relative; }
+.section-head::before { content: ''; position: absolute; top: -3px; left: 0; width: 72px; height: 3px; background: var(--brand-red); transform-origin: left; transform: scaleX(0); transition: transform .9s var(--ease-out) .2s; }
+.section-head.rv-in::before { transform: scaleX(1); }
+.btn-solid, .btn-votar, .result-cta, .btn-votar-activo { position: relative; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(190, 52, 85, .75) !important; transition: background .2s, transform .2s var(--ease-out), box-shadow .2s !important; }
+.btn-solid:hover, .btn-votar:hover, .result-cta:hover, .btn-votar-activo:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(190, 52, 85, .85) !important; }
+.btn-solid::after, .btn-votar::after, .result-cta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s ease; }
+.btn-solid:hover::after, .btn-votar:hover::after, .result-cta:hover::after { transform: translateX(120%); }
 
 /* ---------- Transición entre páginas ---------- */
 ::view-transition-old(root) { animation: pageOut .15s ease both; }

@@ -109,15 +109,7 @@ const WHATSAPP_NUMBER = '529982142201';
       .hu-fab, .hu-card, .hu-list li, .hu-backdrop { animation: none !important; }
     }
 
-    /* ---------- Ajuste editorial ---------- */
-    :host { left: 16px; bottom: 20px; }
-    .hu-fab { background: #16181D !important; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6) !important; border-radius: 4px !important; padding: .55rem .9rem .55rem .6rem !important; font-size: .82rem !important; letter-spacing: 0 !important; text-transform: none !important; animation: none !important; }
-    .hu-fab:hover { transform: translateY(-2px); }
-    .hu-fab-icon { background: #25D366 !important; border-radius: 3px !important; width: 26px !important; height: 26px !important; }
-    .hu-fab:hover .hu-fab-icon, .hu-fab.is-open .hu-fab-icon { transform: none; }
-    .hu-top { background: var(--petrol) !important; }
-    .hu-card { border-radius: 6px !important; }
-    @media (max-width: 640px) { .hu-fab-text { display: none; } .hu-fab { padding: .5rem !important; } }
+    @media (max-width: 640px) { :host { left: 14px; bottom: 18px; } }
   `,
 })
 export class HireUs {

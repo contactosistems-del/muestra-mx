@@ -54,7 +54,46 @@ export class PublicShell {
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+      this.setupReveal();
       this.destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
+    });
+  }
+
+  /** Hace que tarjetas y secciones aparezcan suavemente al entrar en pantalla. */
+  private setupReveal(): void {
+    if (typeof IntersectionObserver === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const selector = [
+      '.section-head', '.story', '.poll', 'app-election-countdown', 'app-live-channels', '.trivia', '.pop',
+      'app-result-card', '.item', '.feature', '.m-item', '.fig', '.dates li', '.detail', '.cmp', '.glossary dl > div',
+      '.nosotros-card', '.dir-box', '.cc-full', '.method',
+    ].join(',');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          el.classList.add('rv-in');
+          io.unobserve(el);
+          // Quita el retraso para que los efectos al pasar el mouse respondan al instante.
+          setTimeout(() => (el.style.transitionDelay = ''), 1000);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+        if (el.classList.contains('rv')) return;
+        el.classList.add('rv');
+        el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`;
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(() => scan());
+    mo.observe(document.body, { childList: true, subtree: true });
+    this.destroyRef.onDestroy(() => {
+      io.disconnect();
+      mo.disconnect();
     });
   }
 
