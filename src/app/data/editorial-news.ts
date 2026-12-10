@@ -8,6 +8,72 @@ import type { NewsItem } from '../domain/models';
  */
 export const EDITORIAL_NEWS: NewsItem[] = [
   {
+    id: 'ed-michoacan-torres-pina-2027',
+    categoryId: 'MICHOACÁN',
+    imageUrl: '/assets/images/noticias/michoacan-torres-pina-2027.jpg',
+    publishedAt: Date.UTC(2026, 11, 10, 3, 31),
+    title: {
+      es: "Michoacán: Morena ratifica a Torres Piña y descarta otra encuesta; Morón y el PT, inconformes",
+      en: "Michoacán: Morena confirms Torres Piña and rules out a new poll; Morón and PT object",
+    },
+    body: {
+      es: `Morena dio por cerrada la disputa interna en Michoacán. La presidenta nacional del partido, Ariadna Montiel, ratificó este domingo 6 de diciembre en Morelia a Carlos Torres Piña como coordinador estatal, figura que en la práctica perfila la candidatura a la gubernatura de 2027.
+
+Montiel descartó repetir la encuesta interna y aseguró que el tema está "resuelto y agotado". También advirtió que quienes condicionen su permanencia en el partido a obtener una candidatura pueden irse, aunque reconoció que alcanzar acuerdos no ha sido sencillo.
+
+La decisión deja inconforme al senador con licencia Raúl Morón, quien sostiene que en noviembre pactó con la dirigencia nacional una segunda medición. Montiel negó que exista ese acuerdo. El Partido del Trabajo había respaldado la idea de repetir la encuesta, pero la propuesta fue rechazada. Al preguntarle si Morón aún podría competir por la gubernatura, Montiel evitó responder.
+
+La tensión también se notó en la visita a Morelia: integrantes del grupo cercano a Morón, como el diputado local Juan Carlos Barragán, no asistieron porque, dijeron, no fueron invitados; la dirigencia estatal sostiene que sí fueron convocados.
+
+Torres Piña fue designado el 14 de septiembre tras un proceso en el que también participó Morón.
+
+Fuera de Morena, la otra pieza del tablero es la alcaldesa de Uruapan, Grecia Quiroz, quien ha dicho que en diciembre definirá si busca la gubernatura y que no sería candidata de un partido. Además presentó ante la Suprema Corte una acción contra la reforma electoral local que, acusa, limita las candidaturas independientes.
+
+Michoacán es uno de los 17 estados que elegirán gubernatura el 6 de junio de 2027.
+
+Con información de Publimetro, SDP Noticias y Posta.`,
+      en: `Morena declared its internal dispute in Michoacán closed. National party president Ariadna Montiel ratified Carlos Torres Piña as state coordinator on Sunday, December 6 in Morelia, a role that effectively points to the 2027 governor's race.
+
+Montiel ruled out repeating the internal poll, calling the matter settled, and warned that members who condition their stay on a candidacy are free to leave.
+
+Senator on leave Raúl Morón remains unhappy, saying he agreed a second poll with the national leadership in November; Montiel denied any such deal. The Labor Party (PT) had backed a second poll.
+
+Outside Morena, Uruapan mayor Grecia Quiroz has said she will decide in December whether to run, and not as a party candidate. She also challenged before the Supreme Court a local electoral reform she says limits independent candidacies.
+
+Michoacán is one of 17 states electing a governor on June 6, 2027.`,
+    },
+  },
+  {
+    id: 'ed-zacatecas-veronica-diaz-2027',
+    categoryId: 'ZACATECAS',
+    imageUrl: '/assets/images/noticias/zacatecas-veronica-diaz-2027.jpg',
+    publishedAt: Date.UTC(2026, 11, 10, 3, 30),
+    title: {
+      es: "Zacatecas: la 4T cierra filas con Verónica Díaz; Ulises Mejía va al gobierno federal y MC mide a Máynez",
+      en: "Zacatecas: ruling coalition unites behind Verónica Díaz; Ulises Mejía joins federal government and MC weighs Máynez",
+    },
+    body: {
+      es: `Morena busca cerrar filas en Zacatecas alrededor de la senadora con licencia Verónica Díaz Robles, designada en septiembre como coordinadora estatal y, en los hechos, su virtual candidata a la gubernatura de 2027.
+
+La designación no fue tersa. El diputado Ulises Mejía Haro, quien encabezaba varias encuestas públicas, cuestionó el resultado de la medición interna, en la que según versiones periodísticas la diferencia fue de apenas unos puntos, y señaló el vínculo familiar de Díaz con el gobernador David Monreal. Tras la inconformidad, Mejía fue nombrado subsecretario de Agricultura en el gobierno federal, en sustitución de Leonel Cota, un movimiento que se leyó como parte de la operación de unidad de la 4T.
+
+El partido ya había cerrado el paso a Saúl Monreal, hermano del gobernador, con la regla que prohíbe postular a familiares de quienes ocupan el cargo.
+
+En la oposición, Movimiento Ciudadano mide a su dirigente nacional, Jorge Álvarez Máynez, quien aparece en primeros lugares de algunas encuestas en el estado. Máynez ha dicho que no sería ético concentrarse solo en Zacatecas, aunque su partido construye escenarios para la entidad. El Partido del Trabajo, por su parte, ha presionado para revisar con nuevas encuestas las definiciones de Morena en Zacatecas, Michoacán y Nuevo León.
+
+Zacatecas es uno de los 17 estados que renovarán su gubernatura el 6 de junio de 2027.
+
+Con información de Expansión Política, La Política Online y SDP Noticias.`,
+      en: `Morena is trying to unite behind senator on leave Verónica Díaz Robles in Zacatecas, named state coordinator in September and effectively its candidate for governor in 2027.
+
+The choice was contested: deputy Ulises Mejía Haro, who led several public polls, questioned the internal poll and pointed to Díaz's family ties with governor David Monreal. Mejía was later appointed undersecretary of Agriculture in the federal government, a move read as part of the ruling coalition's unity effort. The party had already barred Saúl Monreal under its anti-nepotism rule.
+
+In the opposition, Movimiento Ciudadano is weighing its national leader Jorge Álvarez Máynez, who ranks high in some polls. The Labor Party (PT) has pushed for new polls in Zacatecas, Michoacán and Nuevo León.
+
+Zacatecas is one of 17 states electing a governor on June 6, 2027.`,
+    },
+  },
+  {
     id: 'ed-presupuesto-ine-2027',
     categoryId: 'NACIONAL',
     imageUrl: '/assets/images/noticias/presupuesto-ine-2027.jpg',
