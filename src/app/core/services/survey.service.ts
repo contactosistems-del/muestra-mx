@@ -12,6 +12,13 @@ import { I18nService } from './i18n.service';
 import { MediaStorageService } from './media-storage.service';
 import { TranslationService } from './translation.service';
 
+/**
+ * Encuestas retiradas del sitio público (dic 2026). Los votos siguen guardados
+ * y el panel de administración las sigue mostrando. Para volver a publicarlas,
+ * quítalas de esta lista.
+ */
+const RETIRED_SURVEYS = new Set(['tulum-2027', 'tabasco_centro2027']);
+
 @Injectable({ providedIn: 'root' })
 export class SurveyService {
   private readonly votesRepo = inject(VOTE_REPOSITORY);
@@ -53,7 +60,7 @@ export class SurveyService {
 
   constructor() {
     const stopActive = this.surveyRepo.watchActive((items) => {
-      this.surveys.set(items);
+      this.surveys.set(items.filter((item) => !RETIRED_SURVEYS.has(item.id)));
       this.refreshResultWatches();
     });
     inject(DestroyRef).onDestroy(() => {
