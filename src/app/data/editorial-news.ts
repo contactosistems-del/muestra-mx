@@ -10,7 +10,7 @@ export const EDITORIAL_NEWS: NewsItem[] = [
   {
     id: 'ed-michoacan-torres-pina-2027',
     categoryId: 'MICHOACÁN',
-    imageUrl: '/assets/images/noticias/michoacan-torres-pina-2027.jpg',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Elecciones_federales_de_M%C3%A9xico_de_2024_13.jpg/1280px-Elecciones_federales_de_M%C3%A9xico_de_2024_13.jpg',
     publishedAt: Date.UTC(2026, 11, 10, 3, 31),
     title: {
       es: "Michoacán: Morena ratifica a Torres Piña y descarta otra encuesta; Morón y el PT, inconformes",
@@ -31,7 +31,9 @@ Fuera de Morena, la otra pieza del tablero es la alcaldesa de Uruapan, Grecia Qu
 
 Michoacán es uno de los 17 estados que elegirán gubernatura el 6 de junio de 2027.
 
-Con información de Publimetro, SDP Noticias y Posta.`,
+Con información de Publimetro, SDP Noticias y Posta.
+
+Foto: ProtoplasmaKid / Wikimedia Commons (CC BY-SA 4.0)`,
       en: `Morena declared its internal dispute in Michoacán closed. National party president Ariadna Montiel ratified Carlos Torres Piña as state coordinator on Sunday, December 6 in Morelia, a role that effectively points to the 2027 governor's race.
 
 Montiel ruled out repeating the internal poll, calling the matter settled, and warned that members who condition their stay on a candidacy are free to leave.
@@ -40,13 +42,15 @@ Senator on leave Raúl Morón remains unhappy, saying he agreed a second poll wi
 
 Outside Morena, Uruapan mayor Grecia Quiroz has said she will decide in December whether to run, and not as a party candidate. She also challenged before the Supreme Court a local electoral reform she says limits independent candidacies.
 
-Michoacán is one of 17 states electing a governor on June 6, 2027.`,
+Michoacán is one of 17 states electing a governor on June 6, 2027.
+
+Photo: ProtoplasmaKid / Wikimedia Commons (CC BY-SA 4.0)`,
     },
   },
   {
     id: 'ed-zacatecas-veronica-diaz-2027',
     categoryId: 'ZACATECAS',
-    imageUrl: '/assets/images/noticias/zacatecas-veronica-diaz-2027.jpg',
+    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_Zacatecas,_Zacatecas.jpg?width=1280',
     publishedAt: Date.UTC(2026, 11, 10, 3, 30),
     title: {
       es: "Zacatecas: la 4T cierra filas con Verónica Díaz; Ulises Mejía va al gobierno federal y MC mide a Máynez",
@@ -63,14 +67,18 @@ En la oposición, Movimiento Ciudadano mide a su dirigente nacional, Jorge Álva
 
 Zacatecas es uno de los 17 estados que renovarán su gubernatura el 6 de junio de 2027.
 
-Con información de Expansión Política, La Política Online y SDP Noticias.`,
+Con información de Expansión Política, La Política Online y SDP Noticias.
+
+Foto: Catedral de Zacatecas. Vaquita marina / Wikimedia Commons (CC BY-SA 4.0)`,
       en: `Morena is trying to unite behind senator on leave Verónica Díaz Robles in Zacatecas, named state coordinator in September and effectively its candidate for governor in 2027.
 
 The choice was contested: deputy Ulises Mejía Haro, who led several public polls, questioned the internal poll and pointed to Díaz's family ties with governor David Monreal. Mejía was later appointed undersecretary of Agriculture in the federal government, a move read as part of the ruling coalition's unity effort. The party had already barred Saúl Monreal under its anti-nepotism rule.
 
 In the opposition, Movimiento Ciudadano is weighing its national leader Jorge Álvarez Máynez, who ranks high in some polls. The Labor Party (PT) has pushed for new polls in Zacatecas, Michoacán and Nuevo León.
 
-Zacatecas is one of 17 states electing a governor on June 6, 2027.`,
+Zacatecas is one of 17 states electing a governor on June 6, 2027.
+
+Photo: Zacatecas Cathedral. Vaquita marina / Wikimedia Commons (CC BY-SA 4.0)`,
     },
   },
   {
