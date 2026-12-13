@@ -99,7 +99,7 @@ import { partyBackground, partyColor } from '../../shared/party';
                 type="button"
                 class="civica-choice"
                 [class.party-card]="!!bg(opt.party)"
-                [style.background]="bg(opt.party) || null"
+                [style.--pc]="bg(opt.party) || null"
                 [style.animation-delay.ms]="i * 90"
                 [class.selected]="surveys.selected() === opt.id"
                 [attr.aria-pressed]="surveys.selected() === opt.id"
@@ -111,8 +111,11 @@ import { partyBackground, partyColor } from '../../shared/party';
                     <img [src]="opt.imageUrl" [alt]="opt.label" />
                   </span>
                 }
-                <h4>{{ opt.label }}</h4>
-                @if (opt.party) { <span class="party-tag">{{ opt.party }}</span> }
+                @if (opt.party) {
+                  <span class="civica-name"><h4>{{ opt.label }}</h4><span class="party-tag">{{ opt.party }}</span></span>
+                } @else {
+                  <h4>{{ opt.label }}</h4>
+                }
               </button>
             }
           </div>
@@ -262,12 +265,26 @@ import { partyBackground, partyColor } from '../../shared/party';
     .sp-next { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; margin: 1rem 0 .5rem; padding: 1rem; border: 0; border-radius: 6px; background: var(--brand-red); color: #fff; font: 800 1.05rem var(--font-display); cursor: pointer; animation: spNext 1.4s ease-in-out infinite; }
     @keyframes spNext { 50% { box-shadow: 0 0 0 6px rgba(224,36,94,.18); } }
     @media (prefers-reduced-motion: reduce) { .sp-next { animation: none; } }
-    .civica-choice.party-card { border-color: transparent; color: #fff; }
-    .civica-choice.party-card h4 { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
-    .civica-choice.party-card .party-tag { background: rgba(255,255,255,.22); color: #fff; }
+    /* Tarjetas de candidato: nombre en el color del partido; al pasar o elegir, toda la tarjeta toma ese color */
+    .survey-grid.has-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+    .survey-grid.has-photos .civica-choice { flex: 0 1 calc((100% - 4 * .6rem) / 5); min-width: 128px; padding: .45rem; gap: .45rem; }
+    .civica-choice.party-card { background: #fff; border: 2px solid var(--pc); color: #fff; overflow: hidden; transition: background .25s, transform .25s, box-shadow .25s; }
     .civica-choice.party-card .civica-photo { background: #fff; border-radius: 50%; }
-    .civica-choice.party-card:hover { border-color: transparent; filter: brightness(1.06); }
-    .civica-choice.party-card.selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); }
+    .civica-name { display: flex; flex-direction: column; align-items: center; gap: .3rem; margin: 0 -.45rem -.45rem; padding: .5rem .3rem .55rem; background: var(--pc); flex: 1; justify-content: center; }
+    .civica-choice.party-card h4 { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); font-size: .92rem; line-height: 1.1; padding: 0; }
+    .civica-choice.party-card .party-tag { margin: 0; background: rgba(255,255,255,.22); color: #fff; }
+    .civica-choice.party-card:hover, .civica-choice.party-card.selected { background: var(--pc); border-color: var(--pc); }
+    .civica-choice.party-card:hover { transform: translateY(-3px); box-shadow: 0 12px 22px -14px rgba(0,0,0,.55); }
+    .civica-choice.party-card.selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--pc); transform: translateY(-3px); }
+    .civica-choice.party-card .sp-tick { background: #fff; color: var(--ink); top: .4rem; right: .4rem; width: 28px; height: 28px; }
+    .civica-choice.party-card.selected h4 { color: #fff; }
+    .has-pick .civica-choice.party-card:not(.selected) { filter: grayscale(.5); }
+    @media (max-width: 640px) {
+      .survey-grid.has-photos { gap: .5rem; padding-left: .8rem; padding-right: .8rem; }
+      .survey-grid.has-photos .civica-choice { flex-basis: calc((100% - 2 * .5rem) / 3); min-width: 0; }
+      .civica-choice.party-card h4 { font-size: .78rem; }
+      .civica-choice.party-card .party-tag { font-size: 9.5px; padding: 1px 7px; }
+    }
     .sp-wa, .sp-more { border-radius: 4px; text-transform: none; letter-spacing: 0; font-weight: 700; box-shadow: none; }
   `,
 })
