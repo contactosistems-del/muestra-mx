@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { I18nService } from '../../core/services/i18n.service';
 import { SurveyService } from '../../core/services/survey.service';
+import { SURVEY_FLOWS } from '../../data/code-surveys';
+import { partyBackground, partyColor } from '../../shared/party';
 
 @Component({
   selector: 'app-survey-page',
@@ -20,6 +22,9 @@ import { SurveyService } from '../../core/services/survey.service';
               {{ copied() ? i18n.t('copied') : i18n.t('copyLink') }}
             </button>
           </div>
+          @if (flow(); as f) {
+            <p class="sp-step">{{ t('Pregunta', 'Question') }} {{ f.index + 1 }} {{ t('de', 'of') }} {{ f.ids.length }}</p>
+          }
           <p class="city"><i class="fa-solid fa-location-dot"></i> {{ i18n.tx(survey.city) }}</p>
           <h1>{{ i18n.tx(survey.title) }}</h1>
           <p class="question">{{ i18n.tx(survey.question) }}</p>
@@ -61,18 +66,23 @@ import { SurveyService } from '../../core/services/survey.service';
                     <div class="sp-row-meta">
                       <span>
                         {{ row.label }}
-                        @if (row.party) { <span class="party-tag party-tag-sm" [attr.data-party]="row.party">{{ row.party }}</span> }
+                        @if (row.party) { <span class="party-tag party-tag-sm" [style.background]="bg(row.party)">{{ row.party }}</span> }
                         @if (i === 0) { <i class="fa-solid fa-crown sp-crown" aria-hidden="true"></i> }
                         @if (row.mine) { <em>{{ t('Tu voto', 'Your vote') }}</em> }
                       </span>
                       <strong>{{ row.percent }}%</strong>
                     </div>
-                    <div class="sp-track"><div class="sp-fill" [style.--w]="row.percent + '%'" [style.animation-delay.ms]="200 + i * 110"></div></div>
+                    <div class="sp-track"><div class="sp-fill" [class.party]="!!row.party" [style.--pc]="row.party ? bg(row.party) : null" [style.--w]="row.percent + '%'" [style.animation-delay.ms]="200 + i * 110"></div></div>
                   </div>
                 </div>
               }
             </div>
             <p class="sp-total">{{ t('Sondeo en línea · se actualiza en vivo', 'Online poll · updates live') }}</p>
+            @if (flow(); as f) {
+              @if (f.index + 1 < f.ids.length) {
+                <button type="button" class="sp-next" (click)="next()">{{ t('Siguiente pregunta', 'Next question') }} ({{ f.index + 2 }} {{ t('de', 'of') }} {{ f.ids.length }}) <i class="fa-solid fa-arrow-right"></i></button>
+              }
+            }
             <div class="sp-actions">
               <a class="sp-wa" [href]="waUrl()" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> {{ t('Invita a votar', 'Invite others') }}</a>
               <a class="sp-more" routerLink="/graficas">{{ t('Ver todas las encuestas', 'See all polls') }} <i class="fa-solid fa-arrow-right"></i></a>
@@ -88,6 +98,8 @@ import { SurveyService } from '../../core/services/survey.service';
               <button
                 type="button"
                 class="civica-choice"
+                [class.party-card]="!!bg(opt.party)"
+                [style.background]="bg(opt.party) || null"
                 [style.animation-delay.ms]="i * 90"
                 [class.selected]="surveys.selected() === opt.id"
                 [attr.aria-pressed]="surveys.selected() === opt.id"
@@ -100,7 +112,7 @@ import { SurveyService } from '../../core/services/survey.service';
                   </span>
                 }
                 <h4>{{ opt.label }}</h4>
-                @if (opt.party) { <span class="party-tag" [attr.data-party]="opt.party">{{ opt.party }}</span> }
+                @if (opt.party) { <span class="party-tag">{{ opt.party }}</span> }
               </button>
             }
           </div>
@@ -126,7 +138,7 @@ import { SurveyService } from '../../core/services/survey.service';
     .survey-page { max-width: 900px; padding: 0 !important; overflow: hidden; }
     .sp-hero {
       position: relative; padding: clamp(1.3rem, 3vw, 2rem); color: #fff;
-      background: linear-gradient(125deg, #0A0A0A, #2A0A15 55%, #BE3455); background-size: 180% 180%;
+      background: linear-gradient(125deg, #0A0A0A, #2A0A15 55%, #E0245E); background-size: 180% 180%;
       animation: spShift 14s ease infinite;
     }
     .sp-hero::after { content: ''; position: absolute; right: -80px; top: -90px; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.07); pointer-events: none; }
@@ -151,17 +163,17 @@ import { SurveyService } from '../../core/services/survey.service';
       opacity: 0; animation: spUp .5s cubic-bezier(.2,.8,.2,1) forwards;
       transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s, opacity .25s, filter .25s;
     }
-    .civica-choice:hover { transform: translateY(-5px); box-shadow: 0 18px 30px -18px rgba(15,23,42,.65); border-color: rgba(190,52,85,.55); }
+    .civica-choice:hover { transform: translateY(-5px); box-shadow: 0 18px 30px -18px rgba(15,23,42,.65); border-color: rgba(224, 36, 94,.55); }
     .civica-photo { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 11px; background: #f1f1f1; }
     .civica-choice img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
     .civica-choice:hover img { transform: scale(1.06); }
     .civica-choice h4 { font-size: .95rem; font-weight: 900; overflow-wrap: anywhere; padding: .1rem .2rem .2rem; }
     .sp-tick {
       position: absolute; top: .55rem; right: .55rem; z-index: 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--brand-red); color: #fff; font-size: .95rem; box-shadow: 0 6px 14px -4px rgba(190,52,85,.8);
+      background: var(--brand-red); color: #fff; font-size: .95rem; box-shadow: 0 6px 14px -4px rgba(224, 36, 94,.8);
       transform: scale(0); transition: transform .35s cubic-bezier(.2,1.6,.4,1);
     }
-    .civica-choice.selected { border-color: var(--brand-red); transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 4px rgba(190,52,85,.18), 0 22px 36px -18px rgba(190,52,85,.7); }
+    .civica-choice.selected { border-color: var(--brand-red); transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 4px rgba(224, 36, 94,.18), 0 22px 36px -18px rgba(224, 36, 94,.7); }
     .civica-choice.selected .sp-tick { transform: scale(1); }
     .civica-choice.selected h4 { color: var(--brand-red); }
     .has-pick .civica-choice:not(.selected) { opacity: .62 !important; filter: grayscale(.35); }
@@ -180,7 +192,7 @@ import { SurveyService } from '../../core/services/survey.service';
     .sp-thanks-info .sp-check { background: #2563EB; }
     .sp-bars { display: flex; flex-direction: column; gap: .8rem; }
     .sp-row { display: flex; align-items: center; gap: .85rem; padding: .7rem .8rem; border-radius: 14px; border: 1px solid rgba(157,161,159,.3); background: var(--card-bg); opacity: 0; animation: spUp .45s ease forwards; }
-    .sp-row.mine { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgba(190,52,85,.12); }
+    .sp-row.mine { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgba(224, 36, 94,.12); }
     .sp-avatar { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid #fff; box-shadow: 0 4px 12px -4px rgba(0,0,0,.4); }
     .sp-avatar-empty { display: grid; place-items: center; background: var(--brand-red); color: #fff; font-weight: 900; font-size: 1.3rem; }
     .sp-row-main { flex: 1; min-width: 0; }
@@ -189,7 +201,7 @@ import { SurveyService } from '../../core/services/survey.service';
     .sp-row-meta strong { font-family: var(--font-logo); font-size: 1.35rem; color: var(--brand-red); }
     .sp-crown { color: #F59E0B; margin-left: .3rem; }
     .sp-track { height: 12px; border-radius: 999px; background: #EEF0F2; overflow: hidden; margin-top: .4rem; }
-    .sp-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #9B2443, #BE3455, #E0577A); animation: spFill 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
+    .sp-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #9B2443, #E0245E, #E0577A); animation: spFill 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
     .sp-row:not(.lead) .sp-fill { background: linear-gradient(90deg, #6B7280, #9CA3AF); }
     .sp-row.mine:not(.lead) .sp-fill { background: linear-gradient(90deg, #9B2443, #E0577A); }
     .sp-total { text-align: center; font-size: .8rem; color: var(--text-muted); font-weight: 700; margin: 1rem 0; }
@@ -206,7 +218,7 @@ import { SurveyService } from '../../core/services/survey.service';
     @keyframes spUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     @keyframes spFill { from { width: 0; } to { width: var(--w); } }
     @keyframes spBounce { from { transform: scale(0); } to { transform: scale(1); } }
-    @keyframes spReady { 0%, 100% { box-shadow: 0 10px 22px -10px rgba(190,52,85,.7); } 50% { box-shadow: 0 0 0 8px rgba(190,52,85,.15), 0 14px 26px -10px rgba(190,52,85,.9); } }
+    @keyframes spReady { 0%, 100% { box-shadow: 0 10px 22px -10px rgba(224, 36, 94,.7); } 50% { box-shadow: 0 0 0 8px rgba(224, 36, 94,.15), 0 14px 26px -10px rgba(224, 36, 94,.9); } }
     @keyframes spConfetti { to { transform: translateY(700px) rotate(720deg); opacity: 0; } }
     @media (max-width: 480px) {
       .survey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
@@ -225,7 +237,7 @@ import { SurveyService } from '../../core/services/survey.service';
     .sp-badge { background: none; padding: 0; letter-spacing: 0; text-transform: none; font-size: .85rem; font-weight: 600; color: #cfe0e7; }
     .share-btn { background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; box-shadow: none; font-weight: 700; }
     .share-btn:hover { transform: none; border-color: #fff; }
-    .city { color: #F28AA5; font-weight: 700; }
+    .city { color: #FF6E96; font-weight: 700; }
     .city i { display: none; }
     h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 850; font-stretch: 76%; line-height: .98; }
     .question { font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; color: #cfe0e7; }
@@ -246,6 +258,17 @@ import { SurveyService } from '../../core/services/survey.service';
     .sp-track { border-radius: 0; height: 8px; background: var(--mist); }
     .sp-fill { border-radius: 0; background: var(--brand-red) !important; }
     .sp-row:not(.lead) .sp-fill { background: #9AA3AD !important; }
+    .sp-fill.party { background: var(--pc) !important; }
+    .sp-step { display: inline-block; margin: 0 0 .5rem; padding: .2rem .65rem; border-radius: 999px; background: #fff; color: var(--petrol); font-weight: 800; font-size: .8rem; }
+    .sp-next { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; margin: 1rem 0 .5rem; padding: 1rem; border: 0; border-radius: 6px; background: var(--brand-red); color: #fff; font: 800 1.05rem var(--font-display); cursor: pointer; animation: spNext 1.4s ease-in-out infinite; }
+    @keyframes spNext { 50% { box-shadow: 0 0 0 6px rgba(224,36,94,.18); } }
+    @media (prefers-reduced-motion: reduce) { .sp-next { animation: none; } }
+    .civica-choice.party-card { border-color: transparent; color: #fff; }
+    .civica-choice.party-card h4 { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+    .civica-choice.party-card .party-tag { background: rgba(255,255,255,.22); color: #fff; }
+    .civica-choice.party-card .civica-photo { background: #fff; border-radius: 50%; }
+    .civica-choice.party-card:hover { border-color: transparent; filter: brightness(1.06); }
+    .civica-choice.party-card.selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); }
     .sp-wa, .sp-more { border-radius: 4px; text-transform: none; letter-spacing: 0; font-weight: 700; box-shadow: none; }
   `,
 })
@@ -283,7 +306,7 @@ export class SurveyPage {
   readonly confetti = Array.from({ length: 70 }, (_, k) => ({
     k,
     x: Math.random() * 100,
-    color: ['#BE3455', '#FFD166', '#06D6A0', '#118AB2', '#E0577A', '#F78C6B'][k % 6],
+    color: ['#E0245E', '#FFD166', '#06D6A0', '#118AB2', '#E0577A', '#F78C6B'][k % 6],
     d: Math.random() * 0.6,
     t: 2 + Math.random() * 1.8,
     w: 6 + Math.random() * 6,
@@ -299,11 +322,39 @@ export class SurveyPage {
   t(es: string, en: string): string {
     return this.i18n.lang() === 'en' ? en : es;
   }
-  private readonly id = toSignal(inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id'))), { initialValue: null });
+  private readonly router = inject(Router);
+  private readonly routeId = toSignal(inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id'))), { initialValue: null });
+  /** Paso actual cuando el enlace es de varias preguntas (/encuesta/nuevo-leon-2027). */
+  private readonly step = signal(0);
+  private readonly id = computed(() => {
+    const raw = this.routeId();
+    const steps = raw ? SURVEY_FLOWS[raw] : undefined;
+    return steps ? steps[Math.min(this.step(), steps.length - 1)] : raw;
+  });
+  readonly flow = computed(() => {
+    const id = this.id();
+    for (const [key, ids] of Object.entries(SURVEY_FLOWS)) {
+      const index = ids.indexOf(id ?? '');
+      if (index >= 0) return { key, ids, index };
+    }
+    return null;
+  });
   readonly survey = computed(() => {
     const id = this.id();
     return id ? this.surveys.surveyById(id) : undefined;
   });
+
+  bg(party?: string | null): string {
+    return partyBackground(party) || (party ? partyColor(party) : '');
+  }
+
+  next(): void {
+    const f = this.flow();
+    if (!f || f.index + 1 >= f.ids.length) return;
+    if (this.routeId() === f.key) this.step.set(f.index + 1);
+    else void this.router.navigate(['/encuesta', f.ids[f.index + 1]]);
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   constructor() {
     effect(() => {

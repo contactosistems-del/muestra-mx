@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SurveyService } from '../../core/services/survey.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { partyBackground, partyColor } from '../../shared/party';
 
 @Component({
   selector: 'app-survey-modal',
@@ -42,7 +43,7 @@ import { I18nService } from '../../core/services/i18n.service';
                       </span>
                     }
                     <h4>{{ opt.label }}</h4>
-                @if (opt.party) { <span class="party-tag" [attr.data-party]="opt.party">{{ opt.party }}</span> }
+                @if (opt.party) { <span class="party-tag" [style.background]="bg(opt.party)">{{ opt.party }}</span> }
                   </button>
                 }
               </div>
@@ -101,4 +102,7 @@ import { I18nService } from '../../core/services/i18n.service';
 export class SurveyModal {
   readonly surveys = inject(SurveyService);
   readonly i18n = inject(I18nService);
+  bg(party?: string | null): string {
+    return partyBackground(party) || (party ? partyColor(party) : '');
+  }
 }

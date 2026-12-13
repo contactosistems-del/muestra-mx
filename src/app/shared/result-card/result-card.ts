@@ -61,7 +61,7 @@ import { downloadResultImage } from './result-image';
         <p class="rc-foot">
           <span class="rc-live"><span class="live-dot" aria-hidden="true"></span>{{ t('En vivo', 'Live') }}</span>
           @if (total() > 0) { <span>{{ total().toLocaleString('es-MX') }} {{ t('participaciones', 'responses') }}</span> }
-          <span>{{ t('Sondeo en línea, no probabilístico', 'Online, non-probability poll') }}</span>
+          <span>{{ t('Sondeo en línea', 'Online poll') }}</span>
         </p>
 
         <div class="rc-actions">

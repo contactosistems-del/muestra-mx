@@ -75,7 +75,7 @@ export async function downloadResultImage(data: ResultImageData): Promise<void> 
   bg.addColorStop(1, '#F6F7F9');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(190, 52, 85, 0.06)';
+  ctx.fillStyle = 'rgba(224, 36, 94, 0.06)';
   ctx.beginPath();
   ctx.arc(W - 40, 60, 260, 0, Math.PI * 2);
   ctx.fill();
@@ -84,7 +84,7 @@ export async function downloadResultImage(data: ResultImageData): Promise<void> 
   const top = ctx.createLinearGradient(0, 0, W, 0);
   top.addColorStop(0, '#0A0A0A');
   top.addColorStop(0.55, '#2A0A15');
-  top.addColorStop(1, '#BE3455');
+  top.addColorStop(1, '#E0245E');
   ctx.fillStyle = top;
   ctx.fillRect(0, 0, W, 150);
 
@@ -238,7 +238,7 @@ export async function downloadResultImage(data: ResultImageData): Promise<void> 
   ctx.fillText('En vivo', PAD + 26, fy + 99);
   ctx.textAlign = 'right';
   ctx.font = `800 26px ${sans}`;
-  ctx.fillStyle = '#BE3455';
+  ctx.fillStyle = '#E0245E';
   ctx.fillText(`muestra.mx/encuesta/${data.surveyId}`, W - PAD, fy + 99);
   ctx.textAlign = 'left';
 
@@ -328,7 +328,7 @@ async function drawCityBanner(ctx: CanvasRenderingContext2D, data: ResultImageDa
 
   // Velo con colores de marca
   const veil = ctx.createLinearGradient(0, top, 0, top + h);
-  veil.addColorStop(0, 'rgba(190,52,85,0.30)');
+  veil.addColorStop(0, 'rgba(224, 36, 94,0.30)');
   veil.addColorStop(0.5, 'rgba(10,10,15,0.10)');
   veil.addColorStop(1, 'rgba(10,10,15,0.80)');
   ctx.fillStyle = veil;

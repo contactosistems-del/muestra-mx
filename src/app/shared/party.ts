@@ -14,7 +14,7 @@ const PARTY_COLORS: Record<string, string> = {
 
 export const PARTY_NAMES = ['MORENA', 'PVEM', 'PT', 'PAN', 'PRI', 'PRD', 'MC', 'INDEPENDIENTE'];
 
-const BRAND = '#BE3455';
+const BRAND = '#E0245E';
 
 export function partyColor(party?: string | null): string {
   const key = String(party ?? '').trim().toUpperCase();
@@ -30,4 +30,18 @@ export function partyTint(party?: string | null, alpha = 0.12): string {
   const hex = partyColor(party).replace('#', '');
   const n = parseInt(hex, 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+/** Fondo para la tarjeta del candidato: color del partido, o franjas si es coalición (p. ej. PRI-PAN). */
+export function partyBackground(party?: string | null): string {
+  const keys = String(party ?? '')
+    .trim()
+    .toUpperCase()
+    .split(/[\s\-/,+]+/)
+    .filter((k) => PARTY_COLORS[k]);
+  if (!keys.length) return '';
+  if (keys.length === 1) return PARTY_COLORS[keys[0]];
+  const step = 100 / keys.length;
+  const stops = keys.map((k, i) => `${PARTY_COLORS[k]} ${i * step}% ${(i + 1) * step}%`).join(', ');
+  return `linear-gradient(90deg, ${stops})`;
 }

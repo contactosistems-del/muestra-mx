@@ -186,7 +186,7 @@ const MONTHS_EN = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'
                     <li><i [class]="'s' + (i + 1)"></i>{{ o.label }} <b>{{ o.percent.toFixed(1) }}%</b></li>
                   }
                 </ul>
-                <p class="p-meta">{{ p.total.toLocaleString('es-MX') }} {{ t('participaciones · sondeo en línea, no probabilístico', 'responses · online, non-probability poll') }}</p>
+                <p class="p-meta">{{ p.total.toLocaleString('es-MX') }} {{ t('participaciones · sondeo en línea', 'responses · online poll') }}</p>
               } @else {
                 <p class="p-meta">{{ t('Aún sin participaciones.', 'No responses yet.') }}</p>
               }

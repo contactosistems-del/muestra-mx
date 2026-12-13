@@ -26,8 +26,8 @@ import { ResultCard } from '../../../shared/result-card/result-card';
       <aside class="method">
         <h2>{{ i18n.lang() === 'en' ? 'How to read these results' : 'Cómo leer estos resultados' }}</h2>
         <p>{{ i18n.lang() === 'en'
-          ? 'These are open online polls: anyone can take part once per device. They show the trend among participants and are not a probability sample of the population.'
-          : 'Son sondeos abiertos en línea: cualquier persona puede participar una vez por dispositivo. Muestran la tendencia entre quienes participan y no son una muestra probabilística de la población.' }}</p>
+          ? 'These are open online polls: anyone can take part once per device. They show the trend among participants.'
+          : 'Son sondeos abiertos en línea: cualquier persona puede participar una vez por dispositivo. Muestran la tendencia entre quienes participan.' }}</p>
       </aside>
     </section>
   `,

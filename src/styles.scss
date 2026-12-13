@@ -1,7 +1,7 @@
 @import 'leaflet/dist/leaflet.css';
 
 :root {
-  --brand-red: #BE3455;
+  --brand-red: #E0245E;
   --brand-gray: #9DA19F;
   --brand-dark: #0A0A0A;
   --bg-color: #F8FAFC;
@@ -687,7 +687,7 @@ button, select, input, textarea { font-family: inherit; }
    Regla de la casa: la composición informa; nada de brillos ni adornos.
    ===================================================================== */
 :root {
-  --brand-red: #BE3455;
+  --brand-red: #E0245E;
   --brand-red-dark: #962440;
   --brand-red-light: #D9577A;
   --red-wash: #F8E8EC;
@@ -786,7 +786,7 @@ img { max-width: 100%; }
 .nav-mini-logo { display: flex; align-items: center; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .35s var(--ease-out), opacity .25s; }
 .nav-links li.nav-mini-logo a { font-family: var(--font-logo); font-size: 1.1rem; font-weight: 900; letter-spacing: -.5px; color: #fff; padding-left: 0; }
 .nav-links li.nav-mini-logo a::after { display: none; }
-.nav-mini-logo .logo-es { color: #F28AA5; }
+.nav-mini-logo .logo-es { color: #FF6E96; }
 .site-nav.is-scrolled .nav-mini-logo { max-width: 160px; opacity: 1; }
 .site-nav.is-scrolled .nav-links li a { padding-top: .75rem; padding-bottom: .8rem; }
 
@@ -857,8 +857,8 @@ main.container { padding-top: .5rem; }
 .facebook-float-btn { bottom: 146px !important; box-shadow: 0 8px 18px -6px rgba(24,119,242,.7) !important; }
 .twitter-float-btn { bottom: 96px !important; }
 .subscribe-float-btn:hover, .facebook-float-btn:hover, .twitter-float-btn:hover { transform: translateY(-3px) scale(1.06) !important; }
-.chatbot-float-trigger { right: 16px !important; bottom: 32px !important; width: 50px !important; height: 50px !important; box-shadow: 0 10px 24px -8px rgba(190,52,85,.85) !important; animation: chatPulse 2.6s ease-out infinite !important; }
-@keyframes chatPulse { 0% { box-shadow: 0 0 0 0 rgba(190,52,85,.55), 0 10px 24px -8px rgba(190,52,85,.85); } 70%, 100% { box-shadow: 0 0 0 14px rgba(190,52,85,0), 0 10px 24px -8px rgba(190,52,85,.85); } }
+.chatbot-float-trigger { right: 16px !important; bottom: 32px !important; width: 50px !important; height: 50px !important; box-shadow: 0 10px 24px -8px rgba(224, 36, 94,.85) !important; animation: chatPulse 2.6s ease-out infinite !important; }
+@keyframes chatPulse { 0% { box-shadow: 0 0 0 0 rgba(224, 36, 94,.55), 0 10px 24px -8px rgba(224, 36, 94,.85); } 70%, 100% { box-shadow: 0 0 0 14px rgba(224, 36, 94,0), 0 10px 24px -8px rgba(224, 36, 94,.85); } }
 
 .chatbot-float-trigger:hover { transform: translateY(-2px) scale(1.05); }
 .chatbot-window { border-radius: 8px !important; }
@@ -871,7 +871,7 @@ main.container { padding-top: .5rem; }
 .site-footer { background: var(--petrol-deep) !important; margin-top: 4.5rem; padding-top: 3rem; position: relative; }
 .site-footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--brand-red); }
 .footer-logo { font-size: 2.2rem; letter-spacing: -1.5px; }
-.footer-logo .logo-es { color: #F28AA5; }
+.footer-logo .logo-es { color: #FF6E96; }
 .footer-tagline { color: #9fb6c2; font-family: var(--font-serif); font-style: italic; font-size: 1rem; max-width: 20rem; }
 .footer-nav { font-size: .9rem; gap: .6rem 1.4rem; color: #cfdde4; align-content: flex-start; }
 @media (min-width: 900px) {
@@ -909,8 +909,8 @@ main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px sol
 .section-head { position: relative; }
 .section-head::before { content: ''; position: absolute; top: -3px; left: 0; width: 72px; height: 3px; background: var(--brand-red); transform-origin: left; transform: scaleX(0); transition: transform .9s var(--ease-out) .2s; }
 .section-head.rv-in::before { transform: scaleX(1); }
-.btn-solid, .btn-votar, .result-cta, .btn-votar-activo { position: relative; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(190, 52, 85, .75) !important; transition: background .2s, transform .2s var(--ease-out), box-shadow .2s !important; }
-.btn-solid:hover, .btn-votar:hover, .result-cta:hover, .btn-votar-activo:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(190, 52, 85, .85) !important; }
+.btn-solid, .btn-votar, .result-cta, .btn-votar-activo { position: relative; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(224, 36, 94, .75) !important; transition: background .2s, transform .2s var(--ease-out), box-shadow .2s !important; }
+.btn-solid:hover, .btn-votar:hover, .result-cta:hover, .btn-votar-activo:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(224, 36, 94, .85) !important; }
 .btn-solid::after, .btn-votar::after, .result-cta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s ease; }
 .btn-solid:hover::after, .btn-votar:hover::after, .result-cta:hover::after { transform: translateX(120%); }
 
@@ -979,9 +979,9 @@ main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px sol
   border-radius: 10px !important; border-color: rgba(157, 161, 159, .55) !important;
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-.input-group input:not([type='file']):hover, .input-group textarea:hover, .input-group select:hover, .file-field:hover { border-color: rgba(190, 52, 85, .5) !important; }
+.input-group input:not([type='file']):hover, .input-group textarea:hover, .input-group select:hover, .file-field:hover { border-color: rgba(224, 36, 94, .5) !important; }
 .input-group input:not([type='file']):focus, .input-group textarea:focus, .input-group select:focus {
-  outline: none; border-color: var(--brand-red) !important; box-shadow: 0 0 0 4px rgba(190, 52, 85, .14);
+  outline: none; border-color: var(--brand-red) !important; box-shadow: 0 0 0 4px rgba(224, 36, 94, .14);
 }
 .input-group label { letter-spacing: .02em; }
 .input-group input[type='checkbox'], .flags input[type='checkbox'] { accent-color: var(--brand-red); width: 1.05rem; height: 1.05rem; }
@@ -1001,9 +1001,14 @@ main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px sol
   background: #5b6472;
 }
 .party-tag-sm { margin: 0 0 0 6px; padding: 0 7px; font-size: 10px; vertical-align: 1px; }
-.party-tag[data-party='MORENA'] { background: #8b1d2c; }
-.party-tag[data-party='MC'] { background: #f26a21; }
-.party-tag[data-party='PRI'] { background: #0f7a3a; }
-.party-tag[data-party='PAN'] { background: #0a4fa3; }
-.party-tag[data-party='PVEM-PT'], .party-tag[data-party='PVEM'] { background: linear-gradient(90deg, #3a9d3a 50%, #d52b1e 50%); }
-.party-tag[data-party='PT'] { background: #d52b1e; }
+
+/* Colores de marca más vivos (dic 2026) */
+:root {
+  --brand-red: #E0245E;
+  --brand-red-dark: #B5164A;
+  --brand-red-light: #FF5C88;
+  --petrol: #0B4A68;
+  --petrol-deep: #073247;
+  --petrol-ink: #0A3D55;
+}
+.nav-mini-logo .logo-es, .footer-logo .logo-es, .city { color: #FF6E96; }

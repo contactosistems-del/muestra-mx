@@ -47,11 +47,19 @@ export const CODE_SURVEYS: Survey[] = [
     ),
     updatedAt: created,
     options: [
-      { id: 'adrian-de-la-garza', label: 'Adrián de la Garza', party: 'PRI', imageUrl: '/assets/encuestas/nuevo-leon/candidato-1.jpg' },
+      { id: 'adrian-de-la-garza', label: 'Adrián de la Garza', party: 'PRI-PAN', imageUrl: '/assets/encuestas/nuevo-leon/candidato-1.jpg' },
       { id: 'mariana-rodriguez', label: 'Mariana Rodríguez', party: 'MC', imageUrl: '/assets/encuestas/nuevo-leon/candidato-2.jpg' },
       { id: 'clara-luz-flores', label: 'Clara Luz Flores', party: 'MORENA', imageUrl: '/assets/encuestas/nuevo-leon/candidato-3.jpg' },
-      { id: 'jesus-elizondo-salazar', label: 'Jesús Elizondo Salazar', party: 'PVEM-PT', imageUrl: '/assets/encuestas/nuevo-leon/candidato-4.jpg' },
-      { id: 'waldo-fernandez', label: 'Waldo Fernández', party: 'MORENA', imageUrl: '/assets/encuestas/nuevo-leon/candidato-5.jpg' },
+      { id: 'jesus-elizondo-salazar', label: 'Jesús Elizondo Salazar', party: 'PT', imageUrl: '/assets/encuestas/nuevo-leon/candidato-4.jpg' },
+      { id: 'waldo-fernandez', label: 'Waldo Fernández', party: 'PVEM', imageUrl: '/assets/encuestas/nuevo-leon/candidato-5.jpg' },
     ],
   },
 ];
+
+/**
+ * Varias preguntas en un solo enlace: /encuesta/<clave> muestra una tras otra.
+ * Ej.: muestra.mx/encuesta/nuevo-leon-2027
+ */
+export const SURVEY_FLOWS: Record<string, string[]> = {
+  'nuevo-leon-2027': ['nuevo-leon-2027-problema', 'nuevo-leon-2027-gobernador'],
+};

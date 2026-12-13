@@ -70,7 +70,7 @@ const WHATSAPP_NUMBER = '529982142201';
       background: rgba(255, 255, 255, .2); color: #fff; cursor: pointer; font-size: 1rem; transition: transform .2s, background .2s;
     }
     .hu-close:hover { transform: rotate(90deg); background: rgba(255, 255, 255, .35); }
-    .hu-top { padding: 1.3rem 1.3rem 1.1rem; color: #fff; background: linear-gradient(135deg, #0A0A0A, #3B0D1C 55%, #BE3455); }
+    .hu-top { padding: 1.3rem 1.3rem 1.1rem; color: #fff; background: linear-gradient(135deg, #0A0A0A, #3B0D1C 55%, #E0245E); }
     .hu-eyebrow {
       display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 800; letter-spacing: .14em;
       text-transform: uppercase; padding: .3rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .16);
@@ -81,7 +81,7 @@ const WHATSAPP_NUMBER = '529982142201';
     .hu-list li { display: flex; align-items: center; gap: .65rem; font-size: .9rem; font-weight: 700; animation: huUp .4s ease both; }
     .hu-ico {
       flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
-      background: rgba(190, 52, 85, .12); color: var(--brand-red, #BE3455); font-size: .9rem;
+      background: rgba(224, 36, 94, .12); color: var(--brand-red, #E0245E); font-size: .9rem;
     }
     .hu-wa {
       display: flex; align-items: center; justify-content: center; gap: .55rem; margin: .8rem 1.3rem .5rem; padding: .85rem 1rem;

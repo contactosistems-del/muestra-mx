@@ -47,7 +47,7 @@ const ELECTION_AT = Date.UTC(2027, 5, 6, 14);
     .cd-cell:first-child { padding-left: 0; }
     .cd-cell:last-child { border-right: 0; }
     .cd-cell b { font-family: var(--font-display); font-stretch: 75%; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: .95; font-variant-numeric: tabular-nums; }
-    .cd-days b { color: #F28AA5; }
+    .cd-days b { color: #FF6E96; }
     .cd-cell span { font-size: .8rem; color: #9fc3d2; margin-top: .3rem; }
     .cd-done { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; }
     @media (max-width: 560px) { .countdown { padding: 1.4rem 1.2rem; } }

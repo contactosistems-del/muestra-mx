@@ -299,7 +299,7 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-const CONFETTI_COLORS = ['#BE3455', '#FFD166', '#06D6A0', '#118AB2', '#FFFFFF', '#F78C6B'];
+const CONFETTI_COLORS = ['#E0245E', '#FFD166', '#06D6A0', '#118AB2', '#FFFFFF', '#F78C6B'];
 
 @Component({
   selector: 'app-election-trivia',
@@ -420,7 +420,7 @@ const CONFETTI_COLORS = ['#BE3455', '#FFD166', '#06D6A0', '#118AB2', '#FFFFFF', 
   styles: `
     :host { display: block; }
     .trivia {
-      --c1: #0A0A0A; --c2: #3B0D1C; --c3: #BE3455;
+      --c1: #0A0A0A; --c2: #3B0D1C; --c3: #E0245E;
       position: relative; overflow: hidden; isolation: isolate;
       margin: 2.2rem 0 0; border-radius: 16px; color: #fff;
       background: linear-gradient(135deg, var(--c1), var(--c2) 55%, var(--c3));
@@ -429,7 +429,7 @@ const CONFETTI_COLORS = ['#BE3455', '#FFD166', '#06D6A0', '#118AB2', '#FFFFFF', 
       box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55);
       min-height: 380px;
     }
-    .theme-mx { --c1: #04332A; --c2: #0B6E4F; --c3: #BE3455; }
+    .theme-mx { --c1: #04332A; --c2: #0B6E4F; --c3: #E0245E; }
     .theme-cb { --c1: #023E8A; --c2: #0096C7; --c3: #48CAE4; }
     .theme-fd { --c1: #6A040F; --c2: #D62828; --c3: #F77F00; }
     .theme-fb { --c1: #0B3D1E; --c2: #1B7F3B; --c3: #2DA44E; }
@@ -595,7 +595,7 @@ const CONFETTI_COLORS = ['#BE3455', '#FFD166', '#06D6A0', '#118AB2', '#FFFFFF', 
     .trivia:not([class*='theme-']) { background: var(--ink); }
     [data-theme='dark'] .trivia:not([class*='theme-']) { background: #1B2027; }
     .tv-glow, .tv-float, .tv-waves { display: none; }
-    .tv-eyebrow { background: none; backdrop-filter: none; padding: 0; letter-spacing: 0; text-transform: none; font-size: .85rem; font-weight: 600; color: #F28AA5; }
+    .tv-eyebrow { background: none; backdrop-filter: none; padding: 0; letter-spacing: 0; text-transform: none; font-size: .85rem; font-weight: 600; color: #FF6E96; }
     .tv-head h3 { font-family: var(--font-display); font-stretch: 80%; font-weight: 850; font-size: clamp(1.8rem, 3.6vw, 2.6rem); text-shadow: none; }
     .tv-topics { gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); }
     .tv-topic { border-radius: 0; border: 0; box-shadow: none; background: var(--c-topic, #1E232B) !important; min-height: 150px; transition: background .2s; }
