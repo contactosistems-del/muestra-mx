@@ -79,7 +79,7 @@ type Status = { ok: boolean; text: string };
     figure { margin: 0; }
     figure img { width: 100%; border-radius: 12px; display: block; box-shadow: 0 10px 24px -14px rgba(0,0,0,.6); }
     figcaption { font-size: .8rem; color: #64748b; margin-top: .35rem; display: flex; justify-content: space-between; gap: .5rem; }
-    figcaption a { color: #E0245E; font-weight: 700; }
+    figcaption a { color: #F0145A; font-weight: 700; }
     .cap { display: block; font-weight: 700; margin: 1rem 0 .35rem; }
     textarea { width: 100%; border-radius: 10px; border: 1px solid #cbd5e1; padding: .7rem; font: inherit; resize: vertical; }
     .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .9rem; }
@@ -88,7 +88,7 @@ type Status = { ok: boolean; text: string };
     .btn-fb { background: #1877f2; }
     .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
     .btn-x { background: #000; }
-    .btn-all { background: #E0245E; }
+    .btn-all { background: #F0145A; }
     .btn-copy { background: #e2e8f0; color: #0f172a; margin-top: .5rem; width: 100%; }
     .status { margin: .5rem 0 0; color: #15803d; font-weight: 700; }
     .status.bad { color: #b91c1c; }

@@ -15,7 +15,7 @@ export const CODE_SURVEYS: Survey[] = [
     active: true,
     showInNav: true,
     sortOrder: 1,
-    shortLabel: L('Nuevo León: problema'),
+    shortLabel: L('Nuevo León 2027'),
     city: NL,
     title: L('Nuevo León: el principal problema', 'Nuevo León: the main problem'),
     question: L(
@@ -36,7 +36,7 @@ export const CODE_SURVEYS: Survey[] = [
   {
     id: 'nuevo-leon-2027-gobernador',
     active: true,
-    showInNav: true,
+    showInNav: false,
     sortOrder: 0,
     shortLabel: L('Nuevo León: gubernatura'),
     city: NL,
@@ -63,3 +63,9 @@ export const CODE_SURVEYS: Survey[] = [
 export const SURVEY_FLOWS: Record<string, string[]> = {
   'nuevo-leon-2027': ['nuevo-leon-2027-problema', 'nuevo-leon-2027-gobernador'],
 };
+
+/** Enlace público de una encuesta: si es parte de un enlace con varias preguntas, usa ese. */
+export function surveyLinkId(id: string): string {
+  for (const [key, ids] of Object.entries(SURVEY_FLOWS)) if (ids.includes(id)) return key;
+  return id;
+}

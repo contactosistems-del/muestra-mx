@@ -69,7 +69,7 @@
           <span class="nav-live-label"><span class="live-dot" aria-hidden="true"></span>{{ lang === 'en' ? 'Live polls' : 'Encuestas en vivo' }}</span>
         }
         @for (survey of surveys.navSurveys(); track survey.id) {
-          <a class="nav-chip nav-chip-poll" [routerLink]="['/encuesta', survey.id]" [title]="i18n.tx(survey.shortLabel)">
+          <a class="nav-chip nav-chip-poll" [routerLink]="['/encuesta', linkId(survey.id)]" [title]="i18n.tx(survey.shortLabel)">
             <i class="fa-solid fa-square-poll-vertical"></i>
             <span>{{ i18n.tx(survey.shortLabel) }}</span>
           </a>

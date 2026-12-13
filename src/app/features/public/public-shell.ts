@@ -13,6 +13,7 @@ import { NewsEditor } from '../admin/news-editor';
 import { SocialShare } from '../admin/social-share';
 import { ContactChannels } from '../../shared/contact-channels/contact-channels';
 import { SurveyModal } from '../survey/survey-modal';
+import { surveyLinkId } from '../../data/code-surveys';
 
 @Component({
   selector: 'app-public-shell',
@@ -22,6 +23,7 @@ import { SurveyModal } from '../survey/survey-modal';
   host: { class: 'notranslate', translate: 'no' },
 })
 export class PublicShell {
+  readonly linkId = surveyLinkId;
   readonly i18n = inject(I18nService);
   readonly theme = inject(ThemeService);
   readonly auth = inject(AuthService);

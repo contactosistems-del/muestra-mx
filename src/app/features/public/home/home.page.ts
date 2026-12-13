@@ -12,6 +12,7 @@ import { ElectionTrivia } from './election-trivia';
 import { LiveChannels } from './live-channels';
 import { LiveStats } from './live-stats';
 import { PopulationClock } from './population-clock';
+import { surveyLinkId } from '../../../data/code-surveys';
 
 @Component({
   selector: 'app-home-page',
@@ -49,7 +50,7 @@ import { PopulationClock } from './population-clock';
         @for (row of polls(); track row.id) {
           <div class="poll">
             <span class="poll-city">{{ row.city }}</span>
-            <a class="poll-q" [routerLink]="['/encuesta', row.id]">{{ row.question }}</a>
+            <a class="poll-q" [routerLink]="['/encuesta', linkId(row.id)]">{{ row.question }}</a>
             @if (row.total > 0) {
               <ol class="poll-bars">
                 @for (o of row.top; track o.label; let first = $first) {
@@ -62,10 +63,10 @@ import { PopulationClock } from './population-clock';
               </ol>
               <p class="poll-meta">
                 {{ row.total.toLocaleString('es-MX') }} {{ en() ? 'responses' : 'participaciones' }} ·
-                <a [routerLink]="['/encuesta', row.id]">{{ i18n.t('takeSurvey') }}</a>
+                <a [routerLink]="['/encuesta', linkId(row.id)]">{{ i18n.t('takeSurvey') }}</a>
               </p>
             } @else {
-              <a class="btn-solid poll-cta" [routerLink]="['/encuesta', row.id]">{{ i18n.t('takeSurvey') }}</a>
+              <a class="btn-solid poll-cta" [routerLink]="['/encuesta', linkId(row.id)]">{{ i18n.t('takeSurvey') }}</a>
             }
           </div>
         } @empty {
@@ -214,6 +215,7 @@ import { PopulationClock } from './population-clock';
   `,
 })
 export class HomePage {
+  readonly linkId = surveyLinkId;
   readonly i18n = inject(I18nService);
   readonly surveys = inject(SurveyService);
   readonly content = inject(ContentService);

@@ -24,7 +24,7 @@ import {
 type LeafletNS = typeof import('leaflet');
 
 const BOY = '#0EA5E9';
-const GIRL = '#E0245E';
+const GIRL = '#F0145A';
 /** Milisegundos promedio entre un nacimiento y otro en todo el país. */
 const MS_PER_BIRTH = YEAR_MS / MX_POPULATION.birthsPerYear;
 
@@ -98,8 +98,8 @@ interface BirthEvent {
     .pop { margin: 2.2rem 0 0; }
     .results-head { border-bottom: 3px solid var(--text-color); padding-bottom: .55rem; margin-bottom: 1.2rem; }
     .results-head h3 { font-size: clamp(1.15rem, 2.5vw, 1.55rem); font-weight: 900; text-transform: uppercase; display: flex; align-items: center; gap: .6rem; }
-    .live-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--brand-red); box-shadow: 0 0 0 0 rgba(224, 36, 94, .6); animation: live 1.6s infinite; flex: none; }
-    @keyframes live { 70% { box-shadow: 0 0 0 10px rgba(224, 36, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(224, 36, 94, 0); } }
+    .live-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--brand-red); box-shadow: 0 0 0 0 rgba(240, 20, 90, .6); animation: live 1.6s infinite; flex: none; }
+    @keyframes live { 70% { box-shadow: 0 0 0 10px rgba(240, 20, 90, 0); } 100% { box-shadow: 0 0 0 0 rgba(240, 20, 90, 0); } }
     .pop-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.2rem; }
     @media (max-width: 860px) { .pop-grid { grid-template-columns: minmax(0, 1fr); } }
     .pop-stats { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
@@ -111,17 +111,17 @@ interface BirthEvent {
     .sm { font-size: 1.15rem; margin-top: .2rem; }
     .split { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--border-color); }
     .bar-m { background: #0EA5E9; }
-    .bar-f { background: #E0245E; }
+    .bar-f { background: #F0145A; }
     .split-legend { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; margin-top: .5rem; font-size: .82rem; color: var(--text-muted); }
     .split-legend b { color: var(--text-color); font-variant-numeric: tabular-nums; }
-    .fa-mars { color: #0EA5E9; } .fa-venus { color: #E0245E; }
+    .fa-mars { color: #0EA5E9; } .fa-venus { color: #F0145A; }
     .babies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
     .baby { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .55rem; align-items: center; padding: .6rem .7rem; border-radius: 8px; }
     .baby i { grid-row: span 2; font-size: 1.5rem; }
     .baby span { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
     .baby b { font-size: 1.15rem; font-weight: 900; font-variant-numeric: tabular-nums; }
     .baby.boy { background: rgba(14, 165, 233, .12); color: #0EA5E9; }
-    .baby.girl { background: rgba(224, 36, 94, .12); color: #E0245E; }
+    .baby.girl { background: rgba(240, 20, 90, .12); color: #F0145A; }
     .baby b { color: var(--text-color); }
     .every { margin-top: .7rem; font-size: .82rem; color: var(--text-muted); }
     .every b { color: var(--text-color); }
@@ -135,7 +135,7 @@ interface BirthEvent {
     .feed { display: flex; flex-wrap: wrap; gap: .4rem; padding: .7rem 1rem; min-height: 3.1rem; border-top: 1px solid var(--border-color); align-items: center; }
     .feed-item { font-size: .78rem; font-weight: 700; padding: .25rem .6rem; border-radius: 99px; animation: pop-in .4s ease; }
     .feed-item.boy { background: rgba(14, 165, 233, .14); color: #0EA5E9; }
-    .feed-item.girl { background: rgba(224, 36, 94, .14); color: #E0245E; }
+    .feed-item.girl { background: rgba(240, 20, 90, .14); color: #F0145A; }
     .feed-wait { font-size: .8rem; color: var(--text-muted); }
     @keyframes pop-in { from { transform: scale(.6); opacity: 0; } }
     .source { margin-top: .8rem; font-size: .75rem; color: var(--text-muted); max-width: 80ch; }

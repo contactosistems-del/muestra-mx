@@ -7,6 +7,7 @@ import { partyColor, partyTint } from '../party';
 import { cityGeo } from '../city-geo';
 import { CityMap } from './city-map';
 import { downloadResultImage } from './result-image';
+import { surveyLinkId } from '../../data/code-surveys';
 
 /** Tarjeta de "Resultados al momento" estilo tablero, con descarga de imagen para administradores. */
 @Component({
@@ -65,7 +66,7 @@ import { downloadResultImage } from './result-image';
         </p>
 
         <div class="rc-actions">
-          <a class="btn-votar result-cta" [routerLink]="['/encuesta', survey().id]">{{ i18n.t('takeSurvey') }}</a>
+          <a class="btn-votar result-cta" [routerLink]="['/encuesta', linkId(survey().id)]">{{ i18n.t('takeSurvey') }}</a>
           @if (auth.isAdmin() && total() > 0) {
             <button type="button" class="rc-dl btn-ghost" [disabled]="busy()" (click)="download()">
               @if (busy()) { <i class="fa-solid fa-spinner fa-spin"></i> } @else { <i class="fa-solid fa-image"></i> }
@@ -115,6 +116,7 @@ import { downloadResultImage } from './result-image';
   `,
 })
 export class ResultCard {
+  readonly linkId = surveyLinkId;
   readonly i18n = inject(I18nService);
   readonly auth = inject(AuthService);
   readonly survey = input.required<Survey>();

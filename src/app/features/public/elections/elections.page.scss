@@ -13,7 +13,7 @@
   max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center;
 }
-.cover .kicker { color: #FF6E96; }
+.cover .kicker { color: #FF5A8C; }
 .cover h1 {
   font-size: clamp(3.2rem, 7vw, 6.4rem); font-weight: 900; font-stretch: 68%; overflow-wrap: normal; line-height: .86; letter-spacing: -.02em;
   margin: .8rem 0 1.1rem;
@@ -21,7 +21,7 @@
 }
 .dek { font-family: var(--font-serif); font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.5; color: #cfe0e7; max-width: 32rem; }
 .cover-date { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.2); }
-.cd-num { font-family: var(--font-display); font-stretch: 70%; font-weight: 800; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: .9; color: #FF6E96; font-variant-numeric: tabular-nums; }
+.cd-num { font-family: var(--font-display); font-stretch: 70%; font-weight: 800; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: .9; color: #FF5A8C; font-variant-numeric: tabular-nums; }
 .cd-label { font-size: .95rem; color: #cfe0e7; line-height: 1.35; }
 .cd-label b { color: #fff; font-weight: 700; }
 

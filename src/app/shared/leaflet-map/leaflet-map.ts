@@ -58,7 +58,7 @@ type LeafletNS = typeof import('leaflet');
       box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .45);
       transition: transform .2s ease, background .2s ease, color .2s ease;
     }
-    .map-reset:hover { transform: scale(1.08); background: var(--brand-red, #E0245E); color: #fff; }
+    .map-reset:hover { transform: scale(1.08); background: var(--brand-red, #F0145A); color: #fff; }
   `,
 })
 export class LeafletMap {
@@ -165,7 +165,7 @@ export class LeafletMap {
           radius,
           color: '#FFFFFF',
           weight: 2.5,
-          fillColor: '#E0245E',
+          fillColor: '#F0145A',
           fillOpacity: b.total === 1 ? 0.9 : 0.78,
           className: 'mx-bubble',
         })

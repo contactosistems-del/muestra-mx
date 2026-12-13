@@ -7,6 +7,7 @@ import { labelCase, timeAgo } from '../../../core/utils/editorial';
 import { newsCategoryLabel } from '../../../data/catalog';
 import type { NewsItem } from '../../../domain/models';
 import { CARGOS, ELECTION_DAY, MILESTONES, NATIONAL, OFFICES, type OfficeKey, STATES, TABLE_COLS } from './elections.data';
+import { surveyLinkId } from '../../../data/code-surveys';
 
 const RANGE_START = Date.UTC(2026, 6, 1);
 const RANGE_END = Date.UTC(2027, 6, 1);
@@ -173,7 +174,7 @@ const MONTHS_EN = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'
           @for (p of polls(); track p.id) {
             <article class="poll">
               <span class="kicker">{{ p.city }}</span>
-              <h3><a [routerLink]="['/encuesta', p.id]">{{ p.question }}</a></h3>
+              <h3><a [routerLink]="['/encuesta', linkId(p.id)]">{{ p.question }}</a></h3>
               @if (p.leader; as l) {
                 <p class="p-lead"><b>{{ l.percent.toFixed(1) }}%</b> {{ l.label }}</p>
                 <div class="p-stack" aria-hidden="true">
@@ -190,7 +191,7 @@ const MONTHS_EN = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'
               } @else {
                 <p class="p-meta">{{ t('Aún sin participaciones.', 'No responses yet.') }}</p>
               }
-              <a class="btn-ghost" [routerLink]="['/encuesta', p.id]">{{ t('Participar', 'Take part') }}</a>
+              <a class="btn-ghost" [routerLink]="['/encuesta', linkId(p.id)]">{{ t('Participar', 'Take part') }}</a>
             </article>
           }
         </div>
@@ -231,6 +232,7 @@ const MONTHS_EN = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'
   styleUrl: './elections.page.scss',
 })
 export class ElectionsPage {
+  readonly linkId = surveyLinkId;
   readonly i18n = inject(I18nService);
   private readonly surveys = inject(SurveyService);
   private readonly news = inject(NewsService);

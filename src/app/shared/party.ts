@@ -3,9 +3,9 @@ const PARTY_COLORS: Record<string, string> = {
   MORENA: '#9F2241',
   PVEM: '#2E9E44',
   VERDE: '#2E9E44',
-  PT: '#D52B1E',
+  PT: '#C8102E',
   PAN: '#0059A8',
-  PRI: '#00843D',
+  PRI: '#E10F1F',
   PRD: '#E5B800',
   MC: '#FF7A00',
   'MOVIMIENTO CIUDADANO': '#FF7A00',
@@ -14,7 +14,7 @@ const PARTY_COLORS: Record<string, string> = {
 
 export const PARTY_NAMES = ['MORENA', 'PVEM', 'PT', 'PAN', 'PRI', 'PRD', 'MC', 'INDEPENDIENTE'];
 
-const BRAND = '#E0245E';
+const BRAND = '#F0145A';
 
 export function partyColor(party?: string | null): string {
   const key = String(party ?? '').trim().toUpperCase();
