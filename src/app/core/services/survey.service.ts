@@ -10,6 +10,7 @@ import { AuthService } from './auth.service';
 import { DeviceService } from './device.service';
 import { I18nService } from './i18n.service';
 import { MediaStorageService } from './media-storage.service';
+import { CODE_SURVEYS } from '../../data/code-surveys';
 import { TranslationService } from './translation.service';
 
 /**
@@ -18,6 +19,13 @@ import { TranslationService } from './translation.service';
  * quítalas de esta lista.
  */
 const RETIRED_SURVEYS = new Set(['tulum-2027', 'tabasco_centro2027']);
+
+/** Suma las encuestas definidas en código (sin duplicar si ya existen en Firestore). */
+function withCodeSurveys(items: Survey[], onlyActive: boolean): Survey[] {
+  const ids = new Set(items.map((item) => item.id));
+  const extra = CODE_SURVEYS.filter((item) => !ids.has(item.id) && (!onlyActive || item.active));
+  return [...extra, ...items];
+}
 
 @Injectable({ providedIn: 'root' })
 export class SurveyService {
@@ -60,7 +68,7 @@ export class SurveyService {
 
   constructor() {
     const stopActive = this.surveyRepo.watchActive((items) => {
-      this.surveys.set(items.filter((item) => !RETIRED_SURVEYS.has(item.id)));
+      this.surveys.set(withCodeSurveys(items.filter((item) => !RETIRED_SURVEYS.has(item.id)), true));
       this.refreshResultWatches();
     });
     inject(DestroyRef).onDestroy(() => {
@@ -74,7 +82,7 @@ export class SurveyService {
   watchAdmin(): () => void {
     this.stopAdminWatch();
     this.adminWatchStop = this.surveyRepo.watchAll((items) => {
-      this.adminSurveys.set(items);
+      this.adminSurveys.set(withCodeSurveys(items, false));
       this.refreshResultWatches();
     });
     return () => this.stopAdminWatch();
