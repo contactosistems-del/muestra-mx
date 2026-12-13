@@ -986,3 +986,24 @@ main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px sol
 .input-group label { letter-spacing: .02em; }
 .input-group input[type='checkbox'], .flags input[type='checkbox'] { accent-color: var(--brand-red); width: 1.05rem; height: 1.05rem; }
 
+
+/* Partido del candidato en encuestas */
+.party-tag {
+  display: inline-block;
+  align-self: center;
+  width: auto;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: 800 11px/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: #5b6472;
+}
+.party-tag-sm { margin: 0 0 0 6px; padding: 0 7px; font-size: 10px; vertical-align: 1px; }
+.party-tag[data-party='MORENA'] { background: #8b1d2c; }
+.party-tag[data-party='MC'] { background: #f26a21; }
+.party-tag[data-party='PRI'] { background: #0f7a3a; }
+.party-tag[data-party='PAN'] { background: #0a4fa3; }
+.party-tag[data-party='PVEM-PT'], .party-tag[data-party='PVEM'] { background: linear-gradient(90deg, #3a9d3a 50%, #d52b1e 50%); }
+.party-tag[data-party='PT'] { background: #d52b1e; }

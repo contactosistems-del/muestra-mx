@@ -42,6 +42,7 @@ import { I18nService } from '../../core/services/i18n.service';
                       </span>
                     }
                     <h4>{{ opt.label }}</h4>
+                @if (opt.party) { <span class="party-tag" [attr.data-party]="opt.party">{{ opt.party }}</span> }
                   </button>
                 }
               </div>

@@ -61,6 +61,7 @@ import { SurveyService } from '../../core/services/survey.service';
                     <div class="sp-row-meta">
                       <span>
                         {{ row.label }}
+                        @if (row.party) { <span class="party-tag party-tag-sm" [attr.data-party]="row.party">{{ row.party }}</span> }
                         @if (i === 0) { <i class="fa-solid fa-crown sp-crown" aria-hidden="true"></i> }
                         @if (row.mine) { <em>{{ t('Tu voto', 'Your vote') }}</em> }
                       </span>
@@ -99,6 +100,7 @@ import { SurveyService } from '../../core/services/survey.service';
                   </span>
                 }
                 <h4>{{ opt.label }}</h4>
+                @if (opt.party) { <span class="party-tag" [attr.data-party]="opt.party">{{ opt.party }}</span> }
               </button>
             }
           </div>
@@ -274,6 +276,7 @@ export class SurveyPage {
         label: tally.label,
         percent: tally.percent,
         image: current.options.find((o) => o.label === tally.label)?.imageUrl ?? '',
+        party: current.options.find((o) => o.label === tally.label)?.party ?? '',
         mine: !!pickedLabel && tally.label === pickedLabel && this.justVoted(),
       }));
   });
