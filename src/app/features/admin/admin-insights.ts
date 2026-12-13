@@ -46,8 +46,8 @@ interface DayPoint { key: string; label: string; count: number; }
           <svg class="area" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" [attr.aria-label]="t('Votos por día', 'Votes per day')">
             <defs>
               <linearGradient id="insArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#F0145A" stop-opacity=".45" />
-                <stop offset="100%" stop-color="#F0145A" stop-opacity="0" />
+                <stop offset="0%" stop-color="#E4103E" stop-opacity=".45" />
+                <stop offset="100%" stop-color="#E4103E" stop-opacity="0" />
               </linearGradient>
             </defs>
             @for (g of [0.25, 0.5, 0.75]; track g) {
@@ -86,8 +86,8 @@ interface DayPoint { key: string; label: string; count: number; }
     }
     .kpi:nth-child(2) { animation-delay: .06s; } .kpi:nth-child(3) { animation-delay: .12s; } .kpi:nth-child(4) { animation-delay: .18s; }
     .kpi:hover { transform: translateY(-3px); box-shadow: 0 16px 26px -16px rgba(15,23,42,.6); }
-    .kpi::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #E0577A, #F0145A, #9B2443); }
-    .k-ico { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 1.1rem; color: #fff; background: linear-gradient(135deg, #E0577A, #9B2443); box-shadow: 0 8px 16px -8px rgba(240, 20, 90,.9); }
+    .kpi::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #E0577A, #E4103E, #9B2443); }
+    .k-ico { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 1.1rem; color: #fff; background: linear-gradient(135deg, #E0577A, #9B2443); box-shadow: 0 8px 16px -8px rgba(228, 16, 62,.9); }
     .kpi div { display: flex; flex-direction: column; min-width: 0; }
     .kpi small { font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
     .kpi strong { font-family: var(--font-logo); font-size: 1.7rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -101,9 +101,9 @@ interface DayPoint { key: string; label: string; count: number; }
     .card header span { font-size: .72rem; color: var(--text-muted); font-weight: 700; }
     .area { width: 100%; height: 180px; display: block; overflow: visible; }
     .grid { stroke: rgba(157,161,159,.3); stroke-dasharray: 4 6; }
-    .line { fill: none; stroke: #F0145A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: insDraw 1.6s ease forwards; }
+    .line { fill: none; stroke: #E4103E; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: insDraw 1.6s ease forwards; }
     .fill { opacity: 0; animation: insFade .8s ease .6s forwards; }
-    .dot { fill: #fff; stroke: #F0145A; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .dot { fill: #fff; stroke: #E4103E; stroke-width: 2; vector-effect: non-scaling-stroke; }
     .axis { display: flex; justify-content: space-between; font-size: .68rem; color: var(--text-muted); font-weight: 700; margin-top: .35rem; }
     .hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 180px; }
     .hbar { height: 100%; display: flex; align-items: flex-end; }

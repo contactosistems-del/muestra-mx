@@ -1,20 +1,20 @@
 /** Colores de partidos y coaliciones para etiquetas y barras de resultados. */
 const PARTY_COLORS: Record<string, string> = {
-  MORENA: '#9F2241',
-  PVEM: '#2E9E44',
-  VERDE: '#2E9E44',
-  PT: '#C8102E',
-  PAN: '#0059A8',
-  PRI: '#E10F1F',
+  MORENA: '#A6192E',
+  PVEM: '#00A650',
+  VERDE: '#00A650',
+  PT: '#D2001F',
+  PAN: '#00519E',
+  PRI: '#E30613',
   PRD: '#E5B800',
-  MC: '#FF7A00',
-  'MOVIMIENTO CIUDADANO': '#FF7A00',
+  MC: '#FF8300',
+  'MOVIMIENTO CIUDADANO': '#FF8300',
   INDEPENDIENTE: '#6B7280',
 };
 
 export const PARTY_NAMES = ['MORENA', 'PVEM', 'PT', 'PAN', 'PRI', 'PRD', 'MC', 'INDEPENDIENTE'];
 
-const BRAND = '#F0145A';
+const BRAND = '#E4103E';
 
 export function partyColor(party?: string | null): string {
   const key = String(party ?? '').trim().toUpperCase();

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 /** Colores de las rebanadas, en orden. El primero es el rojo de la marca. */
-export const PIE_COLORS = ['#F0145A', '#1F6FB2', '#2E9E5B', '#E0A21B', '#7A4FB5', '#E46A2E', '#1BA3A8', '#6B6F6D'];
+export const PIE_COLORS = ['#E4103E', '#1F6FB2', '#2E9E5B', '#E0A21B', '#7A4FB5', '#E46A2E', '#1BA3A8', '#6B6F6D'];
 
 /** En false, todas las rebanadas van en el rojo de la marca. Ponlo en true para usar colores por candidato. */
 export const PIE_MULTICOLOR = false;

@@ -137,7 +137,7 @@ import { partyBackground, partyColor } from '../../shared/party';
     .survey-page { max-width: 900px; padding: 0 !important; overflow: hidden; }
     .sp-hero {
       position: relative; padding: clamp(1.3rem, 3vw, 2rem); color: #fff;
-      background: linear-gradient(125deg, #0A0A0A, #2A0A15 55%, #F0145A); background-size: 180% 180%;
+      background: linear-gradient(125deg, #0A0A0A, #2A0A15 55%, #E4103E); background-size: 180% 180%;
       animation: spShift 14s ease infinite;
     }
     .sp-hero::after { content: ''; position: absolute; right: -80px; top: -90px; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.07); pointer-events: none; }
@@ -162,17 +162,17 @@ import { partyBackground, partyColor } from '../../shared/party';
       opacity: 0; animation: spUp .5s cubic-bezier(.2,.8,.2,1) forwards;
       transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s, opacity .25s, filter .25s;
     }
-    .civica-choice:hover { transform: translateY(-5px); box-shadow: 0 18px 30px -18px rgba(15,23,42,.65); border-color: rgba(240, 20, 90,.55); }
+    .civica-choice:hover { transform: translateY(-5px); box-shadow: 0 18px 30px -18px rgba(15,23,42,.65); border-color: rgba(228, 16, 62,.55); }
     .civica-photo { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 11px; background: #f1f1f1; }
     .civica-choice img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
     .civica-choice:hover img { transform: scale(1.06); }
     .civica-choice h4 { font-size: .95rem; font-weight: 900; overflow-wrap: anywhere; padding: .1rem .2rem .2rem; }
     .sp-tick {
       position: absolute; top: .55rem; right: .55rem; z-index: 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--brand-red); color: #fff; font-size: .95rem; box-shadow: 0 6px 14px -4px rgba(240, 20, 90,.8);
+      background: var(--brand-red); color: #fff; font-size: .95rem; box-shadow: 0 6px 14px -4px rgba(228, 16, 62,.8);
       transform: scale(0); transition: transform .35s cubic-bezier(.2,1.6,.4,1);
     }
-    .civica-choice.selected { border-color: var(--brand-red); transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 4px rgba(240, 20, 90,.18), 0 22px 36px -18px rgba(240, 20, 90,.7); }
+    .civica-choice.selected { border-color: var(--brand-red); transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 4px rgba(228, 16, 62,.18), 0 22px 36px -18px rgba(228, 16, 62,.7); }
     .civica-choice.selected .sp-tick { transform: scale(1); }
     .civica-choice.selected h4 { color: var(--brand-red); }
     .has-pick .civica-choice:not(.selected) { opacity: .62 !important; filter: grayscale(.35); }
@@ -191,7 +191,7 @@ import { partyBackground, partyColor } from '../../shared/party';
     .sp-thanks-info .sp-check { background: #2563EB; }
     .sp-bars { display: flex; flex-direction: column; gap: .8rem; }
     .sp-row { display: flex; align-items: center; gap: .85rem; padding: .7rem .8rem; border-radius: 14px; border: 1px solid rgba(157,161,159,.3); background: var(--card-bg); opacity: 0; animation: spUp .45s ease forwards; }
-    .sp-row.mine { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgba(240, 20, 90,.12); }
+    .sp-row.mine { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgba(228, 16, 62,.12); }
     .sp-avatar { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid #fff; box-shadow: 0 4px 12px -4px rgba(0,0,0,.4); }
     .sp-avatar-empty { display: grid; place-items: center; background: var(--brand-red); color: #fff; font-weight: 900; font-size: 1.3rem; }
     .sp-row-main { flex: 1; min-width: 0; }
@@ -200,7 +200,7 @@ import { partyBackground, partyColor } from '../../shared/party';
     .sp-row-meta strong { font-family: var(--font-logo); font-size: 1.35rem; color: var(--brand-red); }
     .sp-crown { color: #F59E0B; margin-left: .3rem; }
     .sp-track { height: 12px; border-radius: 999px; background: #EEF0F2; overflow: hidden; margin-top: .4rem; }
-    .sp-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #9B2443, #F0145A, #E0577A); animation: spFill 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
+    .sp-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #9B2443, #E4103E, #E0577A); animation: spFill 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
     .sp-row:not(.lead) .sp-fill { background: linear-gradient(90deg, #6B7280, #9CA3AF); }
     .sp-row.mine:not(.lead) .sp-fill { background: linear-gradient(90deg, #9B2443, #E0577A); }
     .sp-total { text-align: center; font-size: .8rem; color: var(--text-muted); font-weight: 700; margin: 1rem 0; }
@@ -217,7 +217,7 @@ import { partyBackground, partyColor } from '../../shared/party';
     @keyframes spUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     @keyframes spFill { from { width: 0; } to { width: var(--w); } }
     @keyframes spBounce { from { transform: scale(0); } to { transform: scale(1); } }
-    @keyframes spReady { 0%, 100% { box-shadow: 0 10px 22px -10px rgba(240, 20, 90,.7); } 50% { box-shadow: 0 0 0 8px rgba(240, 20, 90,.15), 0 14px 26px -10px rgba(240, 20, 90,.9); } }
+    @keyframes spReady { 0%, 100% { box-shadow: 0 10px 22px -10px rgba(228, 16, 62,.7); } 50% { box-shadow: 0 0 0 8px rgba(228, 16, 62,.15), 0 14px 26px -10px rgba(228, 16, 62,.9); } }
     @keyframes spConfetti { to { transform: translateY(700px) rotate(720deg); opacity: 0; } }
     @media (max-width: 480px) {
       .survey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
@@ -236,7 +236,7 @@ import { partyBackground, partyColor } from '../../shared/party';
     .sp-badge { background: none; padding: 0; letter-spacing: 0; text-transform: none; font-size: .85rem; font-weight: 600; color: #cfe0e7; }
     .share-btn { background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; box-shadow: none; font-weight: 700; }
     .share-btn:hover { transform: none; border-color: #fff; }
-    .city { color: #FF5A8C; font-weight: 700; }
+    .city { color: #FF4D6D; font-weight: 700; }
     .city i { display: none; }
     h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 850; font-stretch: 76%; line-height: .98; }
     .question { font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; color: #cfe0e7; }
@@ -305,7 +305,7 @@ export class SurveyPage {
   readonly confetti = Array.from({ length: 70 }, (_, k) => ({
     k,
     x: Math.random() * 100,
-    color: ['#F0145A', '#FFD166', '#06D6A0', '#118AB2', '#E0577A', '#F78C6B'][k % 6],
+    color: ['#E4103E', '#FFD166', '#06D6A0', '#118AB2', '#E0577A', '#F78C6B'][k % 6],
     d: Math.random() * 0.6,
     t: 2 + Math.random() * 1.8,
     w: 6 + Math.random() * 6,

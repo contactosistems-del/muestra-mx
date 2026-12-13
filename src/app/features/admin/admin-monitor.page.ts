@@ -661,13 +661,13 @@ type AdminTab = 'results' | 'charts' | 'surveys' | 'content' | 'news';
     /* ===== Acabado profesional del panel ===== */
     .admin-monitor-overlay.active {
       background:
-        radial-gradient(1200px 500px at 100% -10%, rgba(240, 20, 90, .10), transparent 60%),
+        radial-gradient(1200px 500px at 100% -10%, rgba(228, 16, 62, .10), transparent 60%),
         radial-gradient(900px 400px at -10% 110%, rgba(17, 24, 39, .10), transparent 60%),
         var(--bg-color);
     }
     .shell-head {
       position: relative; overflow: hidden; color: #fff; border: none; border-radius: 18px; padding: 1.1rem 1.3rem;
-      background: linear-gradient(120deg, #0A0A0A, #2A0A15 55%, #F0145A);
+      background: linear-gradient(120deg, #0A0A0A, #2A0A15 55%, #E4103E);
       background-size: 180% 180%; animation: admShift 14s ease infinite;
       box-shadow: 0 18px 36px -20px rgba(0, 0, 0, .7);
     }
@@ -692,8 +692,8 @@ type AdminTab = 'results' | 'charts' | 'surveys' | 'content' | 'news';
     .tab:hover { transform: translateY(-1px); }
     .tab:hover i { transform: scale(1.18) rotate(-6deg); }
     .tab.active {
-      background: linear-gradient(135deg, #E0577A, #F0145A 55%, #9B2443); border-color: transparent;
-      box-shadow: 0 10px 20px -10px rgba(240, 20, 90, .9);
+      background: linear-gradient(135deg, #E0577A, #E4103E 55%, #9B2443); border-color: transparent;
+      box-shadow: 0 10px 20px -10px rgba(228, 16, 62, .9);
     }
     .panel {
       border-radius: 18px; padding: 1.35rem; border-color: rgba(157, 161, 159, .3);
@@ -707,15 +707,15 @@ type AdminTab = 'results' | 'charts' | 'surveys' | 'content' | 'news';
       border-color: rgba(157, 161, 159, .3); box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .5);
       transition: transform .25s, box-shadow .25s;
     }
-    .stat::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #E0577A, #F0145A, #9B2443); }
+    .stat::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #E0577A, #E4103E, #9B2443); }
     .stat:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -14px rgba(15, 23, 42, .55); }
     .stat strong { font-size: 1.75rem; color: var(--brand-red); line-height: 1.1; }
     .block { border-radius: 16px; padding: 1.1rem; border-color: rgba(157, 161, 159, .3); background: var(--card-bg); box-shadow: 0 10px 22px -20px rgba(15, 23, 42, .5); }
     .block h3 { display: flex; align-items: center; gap: .45rem; color: var(--text-color); letter-spacing: .06em; }
-    .block h3::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-red); box-shadow: 0 0 0 4px rgba(240, 20, 90, .18); }
+    .block h3::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-red); box-shadow: 0 0 0 4px rgba(228, 16, 62, .18); }
     .survey-pick { border-radius: 12px; transition: transform .2s, box-shadow .2s, border-color .2s; }
     .survey-pick:hover { transform: translateY(-2px); box-shadow: 0 10px 18px -12px rgba(15, 23, 42, .5); border-color: var(--brand-red); }
-    .survey-pick.active { box-shadow: inset 4px 0 0 var(--brand-red), 0 10px 18px -12px rgba(240, 20, 90, .6); }
+    .survey-pick.active { box-shadow: inset 4px 0 0 var(--brand-red), 0 10px 18px -12px rgba(228, 16, 62, .6); }
     .map-box { border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(157, 161, 159, .35); }
     .danger, .ghost, .export {
       border-radius: 10px; padding: .6rem 1rem; display: inline-flex; align-items: center; gap: .4rem;
@@ -727,7 +727,7 @@ type AdminTab = 'results' | 'charts' | 'surveys' | 'content' | 'news';
     .danger { background: linear-gradient(135deg, #F87171, #DC2626); }
     .table-wrap { border-radius: 12px; }
     .monitor-table tbody tr { transition: background .15s; }
-    .monitor-table tbody tr:hover { background: rgba(240, 20, 90, .06); }
+    .monitor-table tbody tr:hover { background: rgba(228, 16, 62, .06); }
     .news-manage-item { border-radius: 12px; transition: transform .2s, box-shadow .2s; }
     .news-manage-item:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(15, 23, 42, .5); }
     .confirm-box { border-radius: 18px; animation: admPop .3s cubic-bezier(.2, .8, .2, 1); }

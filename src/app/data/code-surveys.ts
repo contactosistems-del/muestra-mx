@@ -27,7 +27,6 @@ export const CODE_SURVEYS: Survey[] = [
       { id: 'inseguridad', label: 'Inseguridad y violencia' },
       { id: 'corrupcion', label: 'Corrupción y mal gobierno' },
       { id: 'movilidad', label: 'Movilidad y transporte público' },
-      { id: 'baches', label: 'Calles en mal estado (baches)' },
       { id: 'economia', label: 'Economía y empleo' },
       { id: 'agua-ambiente', label: 'Agua y medio ambiente' },
       { id: 'servicios', label: 'Servicios públicos' },

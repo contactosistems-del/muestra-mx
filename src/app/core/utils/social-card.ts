@@ -16,7 +16,7 @@ export interface SocialCards {
   ig: string;
 }
 
-const PINK = '#F0145A';
+const PINK = '#E4103E';
 const GLOW = '#ff4f7b';
 const INK = '#07090f';
 const MUTED = '#8b95a7';
@@ -91,8 +91,8 @@ function grid(x: CanvasRenderingContext2D, w: number, h: number) {
 /** Anillos tipo radar y puntos conectados: el sello visual de muestra.mx. */
 function radar(x: CanvasRenderingContext2D, cx: number, cy: number, k: number) {
   const glow = x.createRadialGradient(cx, cy, 10, cx, cy, 300 * k);
-  glow.addColorStop(0, 'rgba(240, 20, 90,.38)');
-  glow.addColorStop(1, 'rgba(240, 20, 90,0)');
+  glow.addColorStop(0, 'rgba(228, 16, 62,.38)');
+  glow.addColorStop(1, 'rgba(228, 16, 62,0)');
   x.fillStyle = glow;
   x.fillRect(cx - 400 * k, cy - 400 * k, 800 * k, 800 * k);
   x.strokeStyle = 'rgba(255,120,150,.35)';
