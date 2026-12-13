@@ -33,4 +33,25 @@ export const CODE_SURVEYS: Survey[] = [
       { id: 'servicios', label: 'Servicios públicos' },
     ],
   },
+  {
+    id: 'nuevo-leon-2027-gobernador',
+    active: true,
+    showInNav: true,
+    sortOrder: 0,
+    shortLabel: L('Nuevo León: gubernatura'),
+    city: NL,
+    title: L('Nuevo León 2027: gubernatura', 'Nuevo León 2027: governorship'),
+    question: L(
+      '¿Quién te gustaría que fuera el próximo Gobernador de Nuevo León?',
+      'Who would you like to be the next Governor of Nuevo León?',
+    ),
+    updatedAt: created,
+    options: [
+      { id: 'adrian-de-la-garza', label: 'Adrián de la Garza', party: 'PRI', imageUrl: '/assets/encuestas/nuevo-leon/candidato-1.jpg' },
+      { id: 'mariana-rodriguez', label: 'Mariana Rodríguez', party: 'MC', imageUrl: '/assets/encuestas/nuevo-leon/candidato-2.jpg' },
+      { id: 'clara-luz-flores', label: 'Clara Luz Flores', party: 'MORENA', imageUrl: '/assets/encuestas/nuevo-leon/candidato-3.jpg' },
+      { id: 'jesus-elizondo-salazar', label: 'Jesús Elizondo Salazar', party: 'PVEM-PT', imageUrl: '/assets/encuestas/nuevo-leon/candidato-4.jpg' },
+      { id: 'waldo-fernandez', label: 'Waldo Fernández', party: 'MORENA', imageUrl: '/assets/encuestas/nuevo-leon/candidato-5.jpg' },
+    ],
+  },
 ];
