@@ -1008,5 +1008,6 @@ main .map-box { border-radius: 2px !important; box-shadow: none; border: 1px sol
   --brand-red-dark: #B80A30;
   --brand-red-light: #FF4D6D;
 }
-.nav-mini-logo .logo-es, .footer-logo .logo-es, .splash-logo-main .logo-es { color: var(--brand-red) !important; }
+.nav-mini-logo .logo-es, .footer-logo .logo-es, .splash-logo-main .logo-es { color: #FF2A4F !important; }
+.splash-logo-main { animation-duration: .3s; }
 .city { color: #FF4D6D; }
