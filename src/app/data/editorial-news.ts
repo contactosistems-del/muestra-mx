@@ -8,6 +8,38 @@ import type { NewsItem } from '../domain/models';
  */
 export const EDITORIAL_NEWS: NewsItem[] = [
   {
+    id: 'ed-nuevo-leon-precampanas-2027',
+    categoryId: 'NUEVO LEÓN',
+    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_de_Gobierno_de_Nuevo_Le%C3%B3n.jpg?width=1280',
+    publishedAt: Date.UTC(2026, 11, 13, 15, 30),
+    title: {
+      es: "Nuevo León arranca precampañas rumbo a 2027: MC registra a cinco aspirantes y la elección será el 6 de junio",
+      en: "Nuevo León kicks off pre-campaigns for 2027: MC registers five hopefuls; election set for June 6",
+    },
+    body: {
+      es: `Este domingo 13 de diciembre comienzan formalmente las precampañas para la gubernatura de Nuevo León. De acuerdo con el calendario del instituto electoral local, este periodo correrá hasta el 21 de enero de 2027; las campañas irán del 4 de abril al 2 de junio y la elección se celebrará el domingo 6 de junio de 2027.
+
+Movimiento Ciudadano, partido del gobernador Samuel García, abrió su proceso interno el pasado 7 de diciembre con el registro de cinco aspirantes, tres hombres y dos mujeres. Entre ellos está Mariana Rodríguez Cantú, titular de Amar a Nuevo León, quien se registró como precandidata y busca convertirse en la primera mujer en gobernar el estado. MC prevé definir a su candidata o candidato el 12 de febrero de 2027, después de las precampañas, la evaluación de perfiles y encuestas.
+
+En la oposición, el alcalde de Monterrey, Adrián de la Garza, se perfila con el respaldo del PRI y el PAN, mientras que en Morena la exalcaldesa de Escobedo, Clara Luz Flores, ha reiterado su interés en competir. Encuestas publicadas este año anticipan una contienda cerrada.
+
+¿Quién te gustaría que fuera el próximo gobernador de Nuevo León? Participa en la encuesta de muestra.mx: muestra.mx/encuesta/nuevo-leon-2027
+
+Con información de Publimetro, Por Esto, Tiempo y SDP Noticias.
+
+Foto: Palacio de Gobierno de Nuevo León / Wikimedia Commons`,
+      en: `Pre-campaigns for the Nuevo León governorship formally begin this Sunday, December 13, and run until January 21, 2027. Campaigns will run from April 4 to June 2, and the election will be held on Sunday, June 6, 2027.
+
+Movimiento Ciudadano, Governor Samuel García's party, opened its internal process on December 7 with five registered hopefuls, including Mariana Rodríguez Cantú, who aims to become the state's first female governor. MC plans to pick its candidate on February 12, 2027.
+
+In the opposition, Monterrey mayor Adrián de la Garza is backed by PRI and PAN, while Morena's Clara Luz Flores has reiterated her interest. Polls published this year point to a close race.
+
+Vote in the muestra.mx poll: muestra.mx/encuesta/nuevo-leon-2027
+
+Photo: Nuevo León Government Palace / Wikimedia Commons`,
+    },
+  },
+  {
     id: 'ed-michoacan-torres-pina-2027',
     categoryId: 'MICHOACÁN',
     imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Elecciones_federales_de_M%C3%A9xico_de_2024_13.jpg/1280px-Elecciones_federales_de_M%C3%A9xico_de_2024_13.jpg',
