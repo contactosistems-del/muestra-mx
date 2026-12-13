@@ -24,7 +24,7 @@ import { surveyLinkId } from '../../data/code-surveys';
         <h3 class="rc-q">{{ question() }}</h3>
         @if (total() > 0) {
           <div class="rc-lead-block">
-            <span class="rc-big">{{ rows()[0]?.percent?.toFixed(1) }}<small>%</small></span>
+            <span class="rc-big" [style.color]="rows()[0]?.party ? rows()[0]?.color : null">{{ rows()[0]?.percent?.toFixed(1) }}<small>%</small></span>
             <span class="rc-lead-txt">
               <b>{{ rows()[0]?.label }}</b>
               @if (lead() !== null) { <span>{{ t('aventaja por', 'leads by') }} {{ lead()!.toFixed(1) }} {{ t('puntos', 'points') }}</span> }

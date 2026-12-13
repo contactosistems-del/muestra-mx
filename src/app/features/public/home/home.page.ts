@@ -13,6 +13,7 @@ import { LiveChannels } from './live-channels';
 import { LiveStats } from './live-stats';
 import { PopulationClock } from './population-clock';
 import { surveyLinkId } from '../../../data/code-surveys';
+import { partyBackground, partyColor } from '../../../shared/party';
 
 @Component({
   selector: 'app-home-page',
@@ -57,7 +58,7 @@ import { surveyLinkId } from '../../../data/code-surveys';
                   <li [class.lead-opt]="first">
                     <span class="pb-name">{{ o.label }}</span>
                     <span class="pb-val">{{ o.percent.toFixed(1) }}%</span>
-                    <span class="pb-track"><span class="pb-fill" [style.width.%]="o.percent"></span></span>
+                    <span class="pb-track"><span class="pb-fill" [style.width.%]="o.percent" [style.background]="o.color || null"></span></span>
                   </li>
                 }
               </ol>
@@ -235,7 +236,10 @@ export class HomePage {
         city: this.i18n.tx(survey.city),
         question: this.i18n.tx(survey.question),
         total: result?.total ?? 0,
-        top: options.slice(0, 3),
+        top: options.slice(0, 3).map((o) => {
+          const party = survey.options.find((x) => x.label === o.label)?.party;
+          return { ...o, color: party ? partyBackground(party) || partyColor(party) : '' };
+        }),
       };
     }),
   );

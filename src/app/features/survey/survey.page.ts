@@ -260,7 +260,7 @@ import { partyBackground, partyColor } from '../../shared/party';
     .sp-track { border-radius: 0; height: 8px; background: var(--mist); }
     .sp-fill { border-radius: 0; background: var(--brand-red) !important; }
     .sp-row:not(.lead) .sp-fill { background: #9AA3AD !important; }
-    .sp-fill.party { background: var(--pc) !important; }
+    .sp-row .sp-fill.party, .sp-row:not(.lead) .sp-fill.party { background: var(--pc) !important; }
     .sp-step { display: inline-block; margin: 0 0 .5rem; padding: .2rem .65rem; border-radius: 999px; background: #fff; color: var(--petrol); font-weight: 800; font-size: .8rem; }
     .sp-next { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; margin: 1rem 0 .5rem; padding: 1rem; border: 0; border-radius: 6px; background: var(--brand-red); color: #fff; font: 800 1.05rem var(--font-display); cursor: pointer; animation: spNext 1.4s ease-in-out infinite; }
     @keyframes spNext { 50% { box-shadow: 0 0 0 6px rgba(224,36,94,.18); } }

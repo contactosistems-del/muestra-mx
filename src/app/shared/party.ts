@@ -7,8 +7,8 @@ const PARTY_COLORS: Record<string, string> = {
   PAN: '#00519E',
   PRI: '#E30613',
   PRD: '#E5B800',
-  MC: '#F25C05',
-  'MOVIMIENTO CIUDADANO': '#F25C05',
+  MC: '#FF6A00',
+  'MOVIMIENTO CIUDADANO': '#FF6A00',
   INDEPENDIENTE: '#6B7280',
 };
 
