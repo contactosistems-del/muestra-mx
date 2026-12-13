@@ -92,7 +92,7 @@ import { partyBackground, partyColor } from '../../shared/party';
           @if (surveys.status()) {
             <div class="survey-alert">{{ surveys.status() }}</div>
           }
-          <p class="sp-hint">{{ t('Toca a tu candidato y luego presiona votar', 'Tap your choice, then press vote') }}</p>
+          <p class="sp-hint">{{ hasCandidates(survey) ? t('Toca a tu candidato y luego presiona votar', 'Tap your candidate, then press vote') : t('Toca el recuadro del problema y vota', 'Tap your answer, then vote') }}</p>
           <div class="survey-grid" [class.has-pick]="!!surveys.selected()" [class.has-photos]="!!survey.options[0]?.imageUrl">
             @for (opt of survey.options; track opt.id; let i = $index) {
               <button
@@ -342,6 +342,10 @@ export class SurveyPage {
     const id = this.id();
     return id ? this.surveys.surveyById(id) : undefined;
   });
+
+  hasCandidates(survey: { options: { imageUrl?: string; party?: string }[] }): boolean {
+    return survey.options.some((o) => !!o.imageUrl || !!o.party);
+  }
 
   bg(party?: string | null): string {
     return partyBackground(party) || (party ? partyColor(party) : '');
