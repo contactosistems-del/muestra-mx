@@ -48,9 +48,8 @@ export const CODE_SURVEYS: Survey[] = [
     options: [
       { id: 'adrian-de-la-garza', label: 'Adrián de la Garza', party: 'PRI-PAN', imageUrl: '/assets/encuestas/nuevo-leon/candidato-1.jpg' },
       { id: 'mariana-rodriguez', label: 'Mariana Rodríguez', party: 'MC', imageUrl: '/assets/encuestas/nuevo-leon/candidato-2.jpg' },
-      { id: 'clara-luz-flores', label: 'Clara Luz Flores', party: 'MORENA', imageUrl: '/assets/encuestas/nuevo-leon/candidato-3.jpg' },
-      { id: 'jesus-elizondo-salazar', label: 'Jesús Elizondo Salazar', party: 'PT', imageUrl: '/assets/encuestas/nuevo-leon/candidato-4.jpg' },
-      { id: 'waldo-fernandez', label: 'Waldo Fernández', party: 'PVEM', imageUrl: '/assets/encuestas/nuevo-leon/candidato-5.jpg' },
+      { id: 'clara-luz-flores', label: 'Clara Luz Flores', party: 'MORENA-PVEM-PT', imageUrl: '/assets/encuestas/nuevo-leon/candidato-3.jpg' },
+      { id: 'fernando-turner', label: 'Fernando Turner', party: 'SOMOS', imageUrl: '/assets/encuestas/nuevo-leon/candidato-6.jpg' },
     ],
   },
 ];

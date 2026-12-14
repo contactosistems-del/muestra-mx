@@ -284,6 +284,10 @@ import { partyBackground, partyColor } from '../../shared/party';
       .survey-grid.has-photos .civica-choice { flex-basis: calc((100% - 2 * .5rem) / 3); min-width: 0; }
       .civica-choice.party-card h4 { font-size: .78rem; }
       .civica-choice.party-card .party-tag { font-size: 9.5px; padding: 1px 7px; }
+      /* 4 candidatos: 2 x 2 */
+      .survey-grid.has-photos:has(> .civica-choice:nth-child(4):last-child) .civica-choice { flex-basis: calc((100% - .5rem) / 2); }
+      .survey-grid.has-photos:has(> .civica-choice:nth-child(4):last-child) .civica-photo { max-width: 118px; margin: 0 auto; }
+      .survey-grid.has-photos:has(> .civica-choice:nth-child(4):last-child) h4 { font-size: .9rem; }
     }
     .sp-wa, .sp-more { border-radius: 4px; text-transform: none; letter-spacing: 0; font-weight: 700; box-shadow: none; }
   `,
