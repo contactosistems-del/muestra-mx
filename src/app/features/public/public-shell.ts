@@ -41,6 +41,7 @@ export class PublicShell {
     { path: '/mananera', key: 'navBriefing' as const, exact: false },
     { path: '/nosotros', key: 'navAbout' as const, exact: false },
     { path: '/noticias', key: 'navNews' as const, exact: false },
+    { path: '/diagnosticos', key: 'navDiagnostics' as const, exact: false },
     { path: '/contacto', key: 'navContact' as const, exact: false },
   ];
 

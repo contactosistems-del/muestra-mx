@@ -49,7 +49,7 @@ import { NEWS_CTA } from '../../../data/editorial-news';
             </ul>
             <div class="s-cta-actions">
               <a class="s-cta-wa" [href]="c.wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ i18n.lang() === 'en' ? 'Request yours' : 'Pide el de tu municipio' }}</a>
-              <a class="s-cta-more" routerLink="/contacto">{{ i18n.lang() === 'en' ? 'Other channels' : 'Otros medios de contacto' }}</a>
+              <a class="s-cta-more" routerLink="/diagnosticos">{{ i18n.lang() === 'en' ? 'See an example and packages' : 'Ver ejemplo y paquetes' }}</a>
             </div>
           </aside>
         }

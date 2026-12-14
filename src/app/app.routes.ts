@@ -13,6 +13,7 @@ export const routes: Routes = [
       { path: 'elecciones-2027', loadComponent: () => import('./features/public/elections/elections.page').then((m) => m.ElectionsPage) },
       { path: 'noticias', loadComponent: () => import('./features/public/news/news.page').then((m) => m.NewsPage) },
       { path: 'noticias/:id', loadComponent: () => import('./features/public/news/news-detail.page').then((m) => m.NewsDetailPage) },
+      { path: 'diagnosticos', loadComponent: () => import('./features/public/diagnostics/diagnostics.page').then((m) => m.DiagnosticsPage) },
       { path: 'contacto', loadComponent: () => import('./features/public/contact/contact.page').then((m) => m.ContactPage) },
       { path: 'encuesta/:id', loadComponent: () => import('./features/survey/survey.page').then((m) => m.SurveyPage) },
     ],
