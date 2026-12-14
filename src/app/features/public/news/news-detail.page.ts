@@ -7,6 +7,7 @@ import { I18nService } from '../../../core/services/i18n.service';
 import { NewsService } from '../../../core/services/news.service';
 import { newsCategoryLabel } from '../../../data/catalog';
 import { labelCase } from '../../../core/utils/editorial';
+import { NEWS_CTA } from '../../../data/editorial-news';
 
 @Component({
   selector: 'app-news-detail-page',
@@ -39,6 +40,19 @@ import { labelCase } from '../../../core/utils/editorial';
         <div class="s-body">
           @for (p of paragraphs().slice(1); track $index) { <p>{{ p }}</p> }
         </div>
+        @if (cta(); as c) {
+          <aside class="s-cta">
+            <h2>{{ i18n.lang() === 'en' ? c.title.en : c.title.es }}</h2>
+            <p>{{ i18n.lang() === 'en' ? c.text.en : c.text.es }}</p>
+            <ul>
+              @for (pt of (i18n.lang() === 'en' ? c.points.en : c.points.es); track pt) { <li>{{ pt }}</li> }
+            </ul>
+            <div class="s-cta-actions">
+              <a class="s-cta-wa" [href]="c.wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ i18n.lang() === 'en' ? 'Request yours' : 'Pide el de tu municipio' }}</a>
+              <a class="s-cta-more" routerLink="/contacto">{{ i18n.lang() === 'en' ? 'Other channels' : 'Otros medios de contacto' }}</a>
+            </div>
+          </aside>
+        }
       </article>
 
       @if (more().length) {
@@ -64,6 +78,15 @@ import { labelCase } from '../../../core/utils/editorial';
     }
   `,
   styles: `
+    .s-cta { margin: 2.2rem 0 0; padding: 1.4rem 1.4rem 1.5rem; background: var(--petrol); color: #fff; border-top: 4px solid var(--brand-red); }
+    .s-cta h2 { font-family: var(--font-display); font-stretch: 80%; font-size: 1.7rem; line-height: 1.05; margin: 0 0 .6rem; color: #fff; }
+    .s-cta p { color: #d7e5ec; margin: 0 0 .9rem; line-height: 1.5; }
+    .s-cta ul { margin: 0 0 1.2rem; padding-left: 1.1rem; display: grid; gap: .35rem; }
+    .s-cta li { color: #fff; font-weight: 600; }
+    .s-cta-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+    .s-cta-wa { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.2rem; background: #25D366; color: #0b2b16; font-weight: 800; border-radius: 4px; text-decoration: none; }
+    .s-cta-wa:hover { filter: brightness(1.05); }
+    .s-cta-more { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .story { margin-top: 1.5rem; }
     .s-head { max-width: 720px; margin: 0 auto; display: grid; gap: .8rem; }
     .back { font-size: .86rem; font-weight: 700; color: var(--text-muted); margin-bottom: .6rem; }
@@ -102,6 +125,10 @@ import { labelCase } from '../../../core/utils/editorial';
 export class NewsDetailPage {
   readonly i18n = inject(I18nService);
   readonly news = inject(NewsService);
+  readonly cta = computed(() => {
+    const n = this.item();
+    return n ? NEWS_CTA[n.id] ?? null : null;
+  });
   readonly auth = inject(AuthService);
   readonly newsCategoryLabel = newsCategoryLabel;
   readonly copied = signal(false);

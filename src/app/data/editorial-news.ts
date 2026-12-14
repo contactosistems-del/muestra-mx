@@ -8,6 +8,38 @@ import type { NewsItem } from '../domain/models';
  */
 export const EDITORIAL_NEWS: NewsItem[] = [
   {
+    id: 'ed-rezago-social-2025-inegi',
+    categoryId: 'NACIONAL',
+    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/INEGI_Empleado_Oaxaca_Mexico.jpg?width=1280',
+    publishedAt: Date.UTC(2026, 11, 14, 16, 0),
+    title: {
+      es: "Rezago social 2025: 6.8% de los municipios del país está en grado muy alto, según el INEGI",
+      en: "Social lag 2025: 6.8% of Mexico's municipalities rank 'very high', INEGI says",
+    },
+    body: {
+      es: `El INEGI publicó por primera vez los resultados de Rezago Social 2025 para estados y municipios, calculados con la Encuesta Intercensal 2025. El dato principal: 6.8% de los municipios del país presenta un grado de rezago social muy alto, mientras que 24.1% se ubica en muy bajo.
+
+Por estado, Chiapas es la entidad con mayor rezago social y Nuevo León la de menor. Guerrero es donde más pesa el problema en lo local: 28.2% de sus municipios está en grado muy alto. En el otro extremo, en la Ciudad de México y Aguascalientes todos sus municipios o alcaldías quedaron en muy bajo.
+
+¿Qué mide el índice? Junta en un solo número carencias de educación, salud, servicios y bienes en la vivienda. A nivel nacional, la carencia más extendida es la falta de derechohabiencia a servicios de salud (27.3% de la población), seguida de la educación básica incompleta en mayores de 15 años (25.1%). En vivienda, 20.8% de los hogares no tiene lavadora y 8.2% no tiene refrigerador.
+
+Para los gobiernos municipales estos datos no son un trámite: el grado de rezago social es uno de los criterios con los que se orientan recursos federales como el Fondo de Aportaciones para la Infraestructura Social (FAIS) y se definen las Zonas de Atención Prioritaria.
+
+Fuente: INEGI, Rezago Social 2025 con base en la Encuesta Intercensal 2025 (comunicado y reporte de resultados en inegi.org.mx).
+
+Foto: Wikimedia Commons`,
+      en: `INEGI published, for the first time, Social Lag 2025 results for states and municipalities, based on the 2025 Intercensal Survey. 6.8% of municipalities show a very high degree of social lag, while 24.1% are very low.
+
+Chiapas has the highest social lag among states and Nuevo León the lowest. Guerrero has the largest share of very-high municipalities (28.2%), while every municipality in Mexico City and Aguascalientes ranks very low.
+
+Nationally, the most widespread gap is lack of health-care coverage (27.3%), followed by incomplete basic education among people 15 and older (25.1%). 20.8% of homes lack a washing machine and 8.2% a refrigerator.
+
+Source: INEGI, Social Lag 2025, 2025 Intercensal Survey.
+
+Photo: Wikimedia Commons`,
+    },
+  },
+  {
     id: 'ed-nuevo-leon-precampanas-2027',
     categoryId: 'NUEVO LEÓN',
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_de_Gobierno_de_Nuevo_Le%C3%B3n.jpg?width=1280',
@@ -182,3 +214,38 @@ Based on information from INE. File photo.`,
 export function isEditorialNews(id: string): boolean {
   return id.startsWith('ed-');
 }
+
+/** Recuadro de venta al final de una nota: "esto mismo, para tu municipio". */
+export interface NewsCta {
+  title: { es: string; en: string };
+  text: { es: string; en: string };
+  points: { es: string[]; en: string[] };
+  wa: string;
+}
+
+export const NEWS_CTA: Record<string, NewsCta> = {
+  'ed-rezago-social-2025-inegi': {
+    title: { es: '¿Cómo sale tu municipio?', en: 'How does your municipality rank?' },
+    text: {
+      es: 'Los datos son públicos, pero están en cientos de tablas. En muestra.mx te los entregamos listos para decidir: tu estado, tu municipio y tu sección, cruzados con la elección por la que compites.',
+      en: 'The data is public but spread over hundreds of tables. We deliver it ready to use: your state, municipality and precinct, matched to your race.',
+    },
+    points: {
+      es: [
+        'Diagnóstico de rezago social de tu municipio, por localidad y zona',
+        'Mapa por sección electoral con carencias y población',
+        'Comparativo con municipios vecinos y con el promedio estatal',
+        'Encuesta propia para medir qué le preocupa a tu gente',
+      ],
+      en: [
+        'Social-lag diagnosis for your municipality, by locality and area',
+        'Precinct-level map with needs and population',
+        'Benchmark against nearby municipalities and the state average',
+        'Your own poll to learn what matters to residents',
+      ],
+    },
+    wa:
+      'https://wa.me/529982142201?text=' +
+      encodeURIComponent('Hola muestra.mx, quiero el diagnóstico de rezago social de mi municipio.'),
+  },
+};
