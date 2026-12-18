@@ -8,6 +8,34 @@ import type { NewsItem } from '../domain/models';
  */
 export const EDITORIAL_NEWS: NewsItem[] = [
   {
+    id: 'ed-marco-geoestadistico-2026',
+    categoryId: 'NACIONAL',
+    imageUrl: '/assets/diagnosticos/marco-geoestadistico-2026.jpg',
+    publishedAt: Date.UTC(2026, 11, 18, 17, 0),
+    title: {
+      es: "INEGI publica el Marco Geoestadístico 2026: el mapa base del país, hasta nivel manzana",
+      en: "INEGI releases the 2026 Geostatistical Framework: Mexico's base map down to the block level",
+    },
+    body: {
+      es: `El INEGI liberó el Marco Geoestadístico 2026, el sistema de mapas con el que el propio instituto ubica geográficamente la información de sus censos y encuestas. Es la base cartográfica más detallada del país: llega desde el estado hasta la manzana y el frente de manzana.
+
+¿Qué trae? Capas vectoriales, tablas de atributos y catálogos para cada nivel: estados (AGEE), municipios (AGEM), localidades, AGEB urbanas y rurales, manzanas, frentes de manzana, ejes de vialidad, caseríos dispersos, territorio insular y servicios. Se descarga en formato Nacional, por Entidad o Integrado; la versión nacional en shapefile pesa alrededor de 2.7 GB. Su cobertura temporal va del 28 de noviembre de 2025 al 29 de mayo de 2026.
+
+Un detalle importante: el INEGI aclara que estas delimitaciones sirven para referenciar información estadística y no deben tomarse como fuente oficial de la división político-administrativa del país.
+
+¿Para qué le sirve a un municipio, una campaña o una empresa? Para saber exactamente dónde está su población: armar muestras de encuesta por AGEB y manzana, cruzar datos del censo con colonias y secciones, planear recorridos de brigadas o ubicar dónde están las carencias. El reto es que son miles de archivos técnicos que requieren software especializado.
+
+Fuente: INEGI, Marco Geoestadístico 2026 (inegi.org.mx, Sistemas de Consulta, Mapas).
+
+Imagen: muestra.mx`,
+      en: `INEGI released its 2026 Geostatistical Framework, the map system it uses to geo-reference census and survey data. It covers states, municipalities, localities, urban and rural AGEBs, blocks and block faces, roads and more. The national shapefile download is about 2.7 GB, with temporal coverage from Nov 28, 2025 to May 29, 2026. INEGI notes it is not an official source for political-administrative boundaries.
+
+For municipalities, campaigns and companies it enables block-level survey samples, census cross-referencing and field planning — but it takes specialized software to use.
+
+Source: INEGI, 2026 Geostatistical Framework.`,
+    },
+  },
+  {
     id: 'ed-rezago-social-2025-inegi',
     categoryId: 'NACIONAL',
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/INEGI_Empleado_Oaxaca_Mexico.jpg?width=1280',
@@ -221,9 +249,35 @@ export interface NewsCta {
   text: { es: string; en: string };
   points: { es: string[]; en: string[] };
   wa: string;
+  button?: { es: string; en: string };
 }
 
 export const NEWS_CTA: Record<string, NewsCta> = {
+  'ed-marco-geoestadistico-2026': {
+    title: { es: 'Te lo convertimos en mapas que sí se usan', en: 'We turn it into maps you can actually use' },
+    text: {
+      es: 'No necesitas descargar 2.7 GB ni saber de sistemas de información geográfica. Nosotros procesamos el Marco Geoestadístico 2026 para tu municipio, tu distrito o tu zona de interés.',
+      en: 'No need to download 2.7 GB or know GIS. We process the 2026 framework for your municipality, district or area.',
+    },
+    points: {
+      es: [
+        'Mapa de tu municipio por AGEB, colonia y manzana',
+        'Diseño de muestra para encuestas por zona',
+        'Cruce con datos del censo y del rezago social',
+        'Rutas y zonas para brigadas en campo',
+      ],
+      en: [
+        'Your municipality mapped by AGEB, neighborhood and block',
+        'Survey sample design by area',
+        'Cross-reference with census and social-lag data',
+        'Field routes and zones for teams',
+      ],
+    },
+    wa:
+      'https://wa.me/529982142201?text=' +
+      encodeURIComponent('Hola muestra.mx, quiero mapas de mi municipio con el Marco Geoestadístico 2026.'),
+    button: { es: 'Pide los mapas de tu municipio', en: 'Request your maps' },
+  },
   'ed-rezago-social-2025-inegi': {
     title: { es: '¿Cómo sale tu municipio?', en: 'How does your municipality rank?' },
     text: {

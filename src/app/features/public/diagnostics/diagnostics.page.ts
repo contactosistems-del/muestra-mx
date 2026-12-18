@@ -106,8 +106,8 @@ export class DiagnosticsPage {
     {
       es: 'Diagnóstico', en: 'Diagnostic', featured: true,
       forEs: 'Para planear gobierno o campaña', forEn: 'To plan government or campaign',
-      itemsEs: ['Reporte completo con mapas', 'Necesidades por localidad y zona', 'Población y carencias por sección electoral', 'Apoyo para justificar proyectos (FAIS)'],
-      itemsEn: ['Full report with maps', 'Needs by locality and area', 'Population and needs by electoral precinct', 'Support to justify projects (FAIS)'],
+      itemsEs: ['Reporte completo con mapas', 'Cartografía por AGEB y manzana (Marco Geoestadístico 2026)', 'Necesidades por localidad y zona', 'Población y carencias por sección electoral', 'Apoyo para justificar proyectos (FAIS)'],
+      itemsEn: ['Full report with maps', 'AGEB and block-level mapping (2026 Geostatistical Framework)', 'Needs by locality and area', 'Population and needs by electoral precinct', 'Support to justify projects (FAIS)'],
     },
     {
       es: 'Campaña', en: 'Campaign', featured: false,
