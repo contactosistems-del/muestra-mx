@@ -10,7 +10,7 @@ export const EDITORIAL_NEWS: NewsItem[] = [
   {
     id: 'ed-gubernaturas-2027-fin-de-ano',
     categoryId: 'ELECCIONES 2027',
-    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Votaci%C3%B3n_Elecciones_federales_de_M%C3%A9xico_de_2018_-_3.jpg?width=1280',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Votaci%C3%B3n_Elecciones_federales_de_M%C3%A9xico_de_2018_-_3.jpg/1280px-Votaci%C3%B3n_Elecciones_federales_de_M%C3%A9xico_de_2018_-_3.jpg',
     publishedAt: Date.UTC(2026, 11, 24, 1, 30),
     title: {
       es: "Rumbo a 2027: así cierran el año las 17 gubernaturas en juego; la mayoría de las precampañas arranca el 4 de enero",
