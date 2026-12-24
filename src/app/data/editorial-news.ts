@@ -8,6 +8,34 @@ import type { NewsItem } from '../domain/models';
  */
 export const EDITORIAL_NEWS: NewsItem[] = [
   {
+    id: 'ed-gubernaturas-2027-fin-de-ano',
+    categoryId: 'ELECCIONES 2027',
+    imageUrl: '/assets/diagnosticos/gubernaturas-2027.jpg',
+    publishedAt: Date.UTC(2026, 11, 24, 1, 30),
+    title: {
+      es: "Rumbo a 2027: así cierran el año las 17 gubernaturas en juego; la mayoría de las precampañas arranca el 4 de enero",
+      en: "Road to 2027: where the 17 governor races stand at year-end; most pre-campaigns start January 4",
+    },
+    body: {
+      es: `Entre posadas y cenas de fin de año, el calendario electoral no se detiene. En 2027 se renovarán 17 gubernaturas y la jornada será el domingo 6 de junio; las campañas terminan el 2 de junio.
+
+Algunos estados ya están en plena precampaña: Guerrero arrancó el 12 de noviembre; Sonora y Chihuahua, el 2 de diciembre; Nuevo León, el 13 de diciembre, y Colima, el 22 de diciembre. Para la mayoría —entre ellos Aguascalientes, Baja California, Baja California Sur, Campeche, Michoacán, Sinaloa, Tlaxcala y Zacatecas— el arranque será el 4 de enero de 2027. Después siguen Nayarit (7 de enero), Quintana Roo (9 de enero), Querétaro (14 de enero) y San Luis Potosí (24 de enero).
+
+Las alianzas se movieron justo antes de Navidad. El 18 de diciembre Morena, PT y PVEM formalizaron coaliciones en varios estados, y el bloque oficialista busca ir junto en 16 de las 17 entidades. PAN y PRI también avanzaron: presentaron convenio en Baja California, registraron coalición en Guerrero y Sonora y aprobaron una alianza total en Quintana Roo, aunque en estados como Aguascalientes y Querétaro el PAN descartó por ahora ir con el PRI. Movimiento Ciudadano ya registró aspirantes en al menos diez estados, incluido Nuevo León, donde tiene cinco.
+
+En Chihuahua, por ejemplo, la precampaña inició con dos alianzas registradas: PAN-PRI con Marco Bonilla y Morena-PVEM-PT con Cruz Pérez Cuéllar. En Nuevo León compiten por las candidaturas Clara Luz Flores (Morena-PVEM-PT), Adrián de la Garza (PAN-PRI) y los aspirantes de MC.
+
+Lo que viene en enero: más registros, definición de candidaturas y el arranque de campañas a partir de marzo y abril. Las candidaturas mencionadas todavía no son definitivas.
+
+Con información de Publimetro, Uno TV y Raíchali.
+
+Imagen: muestra.mx`,
+      en: `17 governorships will be renewed on June 6, 2027. Guerrero, Sonora, Chihuahua, Nuevo León and Colima are already in pre-campaign; most other states start on January 4, 2027. On December 18, Morena, PT and PVEM formalized coalitions in several states, while PAN and PRI advanced alliances in Baja California, Guerrero, Sonora and Quintana Roo. MC has registered hopefuls in at least ten states. Candidacies are not yet final.
+
+Sources: Publimetro, Uno TV, Raíchali.`,
+    },
+  },
+  {
     id: 'ed-marco-geoestadistico-2026',
     categoryId: 'NACIONAL',
     imageUrl: '/assets/diagnosticos/marco-geoestadistico-2026.jpg',
@@ -253,6 +281,19 @@ export interface NewsCta {
 }
 
 export const NEWS_CTA: Record<string, NewsCta> = {
+  'ed-gubernaturas-2027-fin-de-ano': {
+    title: { es: '¿Vas a competir en 2027?', en: 'Running in 2027?' },
+    text: {
+      es: 'Arranca enero con datos: sondeos, estudios de opinión y mapas de tu estado o municipio para definir estrategia desde la precampaña.',
+      en: 'Start January with data: polls, opinion studies and maps of your state or municipality.',
+    },
+    points: {
+      es: ['Sondeo de posicionamiento en tu estado o municipio', 'Estudio de opinión con muestra por zona y perfil', 'Mapas por sección y diagnóstico social', 'Seguimiento de tendencia durante la campaña'],
+      en: ['Positioning poll in your state or municipality', 'Opinion study sampled by area and profile', 'Precinct maps and social diagnosis', 'Trend tracking during the campaign'],
+    },
+    wa: 'https://wa.me/529982142201?text=' + encodeURIComponent('Hola muestra.mx, quiero información para mi campaña 2027.'),
+    button: { es: 'Cotiza para tu campaña', en: 'Get a quote' },
+  },
   'ed-marco-geoestadistico-2026': {
     title: { es: 'Te lo convertimos en mapas que sí se usan', en: 'We turn it into maps you can actually use' },
     text: {
