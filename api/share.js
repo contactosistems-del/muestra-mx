@@ -30,7 +30,10 @@ function summary(text, max = 200) {
   return clean.slice(0, max).replace(/\s+\S*$/, '') + '…';
 }
 
-const absolute = (url) => (/^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`);
+const absolute = (url) => {
+  if (/^https:\/\/(upload|commons)\.wikimedia\.org\//.test(url)) return `${SITE}/api/og-image?u=${encodeURIComponent(url)}`;
+  return /^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
+};
 
 async function newsMeta(id) {
   if (EDITORIAL[id]) {
