@@ -10,7 +10,7 @@ export const EDITORIAL_NEWS: NewsItem[] = [
   {
     id: 'ed-gubernaturas-2027-fin-de-ano',
     categoryId: 'ELECCIONES 2027',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Elecciones_federales_de_M%C3%A9xico_de_2024_13.jpg/1280px-Elecciones_federales_de_M%C3%A9xico_de_2024_13.jpg',
+    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Votaci%C3%B3n_Elecciones_federales_de_M%C3%A9xico_de_2018_-_3.jpg?width=1280',
     publishedAt: Date.UTC(2026, 11, 24, 1, 30),
     title: {
       es: "Rumbo a 2027: así cierran el año las 17 gubernaturas en juego; la mayoría de las precampañas arranca el 4 de enero",
@@ -29,7 +29,7 @@ Lo que viene en enero: más registros, definición de candidaturas y el arranque
 
 Con información de Publimetro, Uno TV y Raíchali.
 
-Foto: jornada electoral 2024. ProtoplasmaKid / Wikimedia Commons (CC BY-SA 4.0)`,
+Foto: ciudadanos votando en la Ciudad de México. ProtoplasmaKid / Wikimedia Commons`,
       en: `17 governorships will be renewed on June 6, 2027. Guerrero, Sonora, Chihuahua, Nuevo León and Colima are already in pre-campaign; most other states start on January 4, 2027. On December 18, Morena, PT and PVEM formalized coalitions in several states, while PAN and PRI advanced alliances in Baja California, Guerrero, Sonora and Quintana Roo. MC has registered hopefuls in at least ten states. Candidacies are not yet final.
 
 Sources: Publimetro, Uno TV, Raíchali.`,
